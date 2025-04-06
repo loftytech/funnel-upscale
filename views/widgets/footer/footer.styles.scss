@@ -1,0 +1,125 @@
+footer {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    background-color: #fff;
+    padding: 50px 8%;
+
+    .content {
+        gap: 40px;
+        display: flex;
+        flex-direction: column;
+        background-color: #fff;
+
+        @media screen and (min-width: 800px) {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-right: auto;
+    
+            @media screen and (min-width: 880px) {
+                width: 100%;
+                max-width: 200px;
+            }
+    
+            h3 {
+                font-size: 20px;
+                font-weight: 600;
+                color: #222;
+                text-transform: uppercase;
+            }
+    
+            .social {
+    
+                ul {
+                    display: flex;
+                    gap: 10px;
+    
+                    li {
+                        a {
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            border: 1px solid #222;
+                            width: 30px;
+                            height: 30px;
+                            border-radius: 3px;
+                            font-size: 15px;
+                            color: #222;
+                        }
+                    }
+                }
+            }
+        }
+    
+        .footer-nav {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 40px;
+    
+            @media screen and (min-width: 720px) {
+                flex-direction: row;
+            }
+    
+            nav {
+                flex: 1;
+                h4 {
+                    color: #222;
+                    font-weight: 700;
+                    font-size: 16px;
+                    margin-bottom: 20px;
+                    text-transform: uppercase;
+                }
+    
+                ul {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 20px;
+                    li {
+                        width: calc(50% - 10px);
+                        a {
+                            color: #222;
+                            font-weight: 400;
+                            font-size: 14px;
+                            // letter-spacing: 1px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+    .meta {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+
+        .copy {
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        ul {
+            display: flex;
+            gap: 10px;
+
+            li {
+                a {
+                    color: #222;
+                    font-weight: 400;
+                    font-size: 14px;
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}
