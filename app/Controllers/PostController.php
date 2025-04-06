@@ -5,7 +5,6 @@ use App\Controllers\Controller;
 use App\Framework\Database\Database as DB;
 use App\Framework\Utilities\Request;
 use App\Framework\Utilities\Response;
-use App\Services\Activity;
 
 class PostController extends Controller {
 	public static function shareSponsored(Request $request) {
