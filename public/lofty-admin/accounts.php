@@ -85,7 +85,13 @@
 					<select name="type" id="">
 						<option value="facebook">Facebook</option>
 						<option value="instagram">Instagram</option>
+						<option value="tiktok">Tiktok</option>
 						<option value="twitter">Twitter</option>
+						<option value="reddit">Reddit</option>
+						<option value="twitter">Snapchat</option>
+						<option value="linkedin">LinkedIn</option>
+						<option value="gmail">Gmail</option>
+						<option value="quora">Quora</option>
 					</select>
 				</p>
 				
