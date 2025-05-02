@@ -46,7 +46,7 @@
                 display: block;
                 width: 100%;
                 height: 1px;
-                background-color: var(--text-color);
+                background-color: #222;
             }
 
             span {
@@ -228,7 +228,7 @@
             font-size: 16px;
             font-weight: 500;
             background-color: var(--primary-color);
-            color: var(--text-color);
+            color: #222;
         }
     }
 }

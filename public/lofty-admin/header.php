@@ -61,27 +61,18 @@ ob_start();
 		<?php if ($role != "lofty-sub-admin") { ?>
 			<ul>
 				<li><a href="index.php"><i class="fa fa-home"></i><span>dashboard</span></a></li>
-				<li><a href="advert.php"><i class="fa fa-edit"></i><span>Advert</span></a></li>
+				<li><a href="accounts.php"><i class="fa-solid fa-message"></i><span>Accounts</span></a></li>
+				<li><a href="category.php"><i class="fa-solid fa-shop"></i><span>Categories</span></a></li>
 				<li><a href="post.php"><i class="fa fa-edit"></i><span>posts</span></a></li>
-				<li><a href="sponsored.php"><i class="fa fa-edit"></i><span>sponsored</span></a></li>
 				<li><a href="menu.php"><i class="fa-regular fa-compass"></i><span>menu</span></a></li>
 				<li><a href="page.php"><i class="fa-solid fa-memo"></i><span>pages</span></a></li>
-				<li><a href="squid-game.php"><i class="fa-sharp fa-solid fa-chart-simple"></i><span>Squid Game</span></a></li>
-				<li><a href="market.php"><i class="fa-solid fa-book"></i><span>Market Place</span></a></li>
-				<li><a href="games.php"><i class="fa-solid fa-gamepad"></i><span>Games</span></a></li>
-				<li><a href="messages.php"><i class="fa-solid fa-message"></i><span>Messages</span></a></li>
 				<li><a href="users.php"><i class="fas fa-user-friends"></i><span>users</span></a></li>
-				<!-- <li><a href="contest.php"><i class="fas fa-user-friends"></i><span>contest</span></a></li> -->
-				<li><a href="coupon-vendor.php"><i class="fa-solid fa-shop"></i><span>coupon vendors</span></a></li>
-				<!-- <li><a href="wave-offers.php"><i class="fa fa-edit"></i><span>Payarena offers</span></a></li> -->
 			<?php if ($role == "lofty-super-admin" || $userid == 4 ) { ?>
 				<li><a href="coupons.php"><i class="fa fa-globe"></i><span>coupons</span></a></li>
 			<?php } ?>
 			<?php if ($role == "lofty-super-admin") { ?>
-				<li><a href="activity-session.php"><i class="fa fa-globe"></i><span>Activity Session</span></a></li>
+
 			<?php } ?>
-				<li><a href="withdrawal.php"><i class="fa fa-edit"></i><span>withdrawal</span></a></li>
-				<li><a href="activity-withdrawal.php"><i class="fa fa-edit"></i><span>withdrawal activity</span></a></li>
 				<li><a href="settings.php"><i class="fa fa-edit"></i><span>settings</span></a></li>
 			</ul>
 		<?php } ?>

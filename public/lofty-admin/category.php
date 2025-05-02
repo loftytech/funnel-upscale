@@ -1,0 +1,177 @@
+<?php
+	include "header.php";
+	include '../../app/Framework/Utilities/Upload.php';
+
+	use App\Framework\Utilities\Upload;
+	use App\Models\Category;
+	use App\Models\UserModel;
+
+
+	$User = new UserModel();
+	$Category = new Category();
+
+	$message = "";
+
+	if ($role == "lofty-sub-admin") {
+		header("Location: index.php");
+	}
+
+	if (isset($_POST['publish'])) {
+
+
+		$Category->create([
+			"id" => null,
+			"title" => $_POST['title'],
+			"slug"=> "",
+			"type"=> $_POST['type'],
+			"count" => 0
+		]);
+
+
+		$message = "<div class='msg-wrapper'><span class='msg-success'>Category published successfully!</span></div>";
+	}
+?>
+
+<?php
+	if (isset($_GET['action']) == "create-post") { ?>
+		<div class="post-form">
+			<div class="response-box"><?php if($message != "") { echo $message; } ?></div>
+			<h4>Add New Category</h4>
+			<form method="POST" action="category.php?action=create-post" enctype="multipart/form-data" id="post-form">
+				<p class="post-title">
+					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Title</b>
+					<input type="text" name="title" placeholder="Enter category name" value="">
+				</p>
+
+				</p>
+				<p class="post-title">
+					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Select the type of category</b>
+					<select name="type" id="">
+						<option value="facebook">Facebook</option>
+						<option value="instagram">Instagram</option>
+						<option value="twitter">Twitter</option>
+					</select>
+				</p>
+
+				<p class="post-publish">
+					<p class="post-publish">
+						<button onclick="formSubmit()" type="submit" name="publish">Create</button>
+					</p>
+				</p>
+
+			</form>
+
+			<script>
+				function formSubmit() {
+					document.getElementById("post-form").submit();
+				}
+			</script>
+		</div>
+
+	<?php } elseif (isset($_GET['edit']) == "post") {
+			if (isset($_POST['update'])) {
+				$CouponVendor->where('id', $_GET['post_id'])->update([
+					"title" => $_POST['title'],
+					"slug"=> "",
+					"type"=> $_POST['type'],
+				]);
+
+				$message = "<div class='msg-wrapper'><span class='msg-success'>Category updated successfully!</span></div>";
+			}
+			if (isset($_POST['delete'])) {
+				$coupon_vendor = $CouponVendor->where('id', $_GET['post_id'])->first();
+				if ($coupon_vendor?->profile_img != "") {					
+					$image_location = __DIR__ . '/../public/assets/files/img/'.$coupon_vendor?->profile_img;
+					unlink($image_location);
+				}
+
+				$CouponVendor->where('id', $coupon_vendor?->id)->remove();
+				$User->where('id', $coupon_vendor->id)->update([
+					"is_vendor"=> "yes"
+				]);
+				header("Location: category.php");
+			}
+
+
+			$coupon_vendor = $CouponVendor->where('id', $_GET['post_id'])->first();
+
+		?>
+		<div class="post-form">
+			<div class="response-box"><?php if($message != "") { echo $message; } ?></div>
+			<h4>Edit Category</h4>
+			<form method="POST" action="category.php?edit=post&post_id=<?php echo $_GET['post_id']; ?>&from_coupon=true" enctype="multipart/form-data" id="post-form">
+				<p class="post-title">
+					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Title</b>
+					<input type="text" name="title" placeholder="Enter category name" value="">
+				</p>
+
+				</p>
+				<p class="post-title">
+					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Select the type of category</b>
+					<select name="type" id="">
+						<option value="facebook">Facebook</option>
+						<option value="instagram">Instagram</option>
+						<option value="twitter">Twitter</option>
+					</select>
+				</p>
+
+				<p class="post-publish">
+					<p class="post-publish">
+						<button onclick="formSubmit()" type="submit" name="update">Update</button>
+					</p>
+				</p>
+			</form>
+		</div>
+		<script>
+			function formSubmit() {
+				document.getElementById("post-form").submit();
+			}
+		</script>
+	<?php } else {
+		$categories = $Category->get();
+	?>
+
+	<div class="post-page page">
+		<div class="page-header"><h2>Categories</h2> <a href="category.php?action=create-post">add new</a></div>
+		<div class="table-wrapper">
+			<table>
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>title</th>
+						<th>type</th>
+						<th>amount</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					<?php
+						foreach ($categories as $category) {
+							echo '<tr>
+									<td>'.$category->id.'</td>
+									<td>'.$category->title.'</td>
+									<td>'.$category->type.'</td>
+									<td>'.$category->count.'</td>
+									<td><a href="category.php?edit=post&post_id='.$category->id.'">edit</a></td>
+								</tr>';
+						}
+					?>
+				</tbody>
+				<tfoot>
+					<tr>
+						<th>ID</th>
+						<th>title</th>
+						<th>type</th>
+						<th>amount</th>
+						<th>Action</th>
+					</tr>
+				</tfoot>
+			</table>
+		</div>
+	</div>
+
+<?php } ?>
+<?php
+	include "footer.php";
+?>

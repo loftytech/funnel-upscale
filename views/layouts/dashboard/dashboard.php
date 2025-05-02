@@ -1,15 +1,6 @@
 <!DOCTYPE html>
 	<html>
 	<head>
-		<!-- Google tag (gtag.js) -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-QS40HB04KY"></script>
-		<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag(){dataLayer.push(arguments);}
-		gtag('js', new Date());
-
-		gtag('config', 'G-QS40HB04KY');
-		</script>
 
 		<title>{{site_title}}</title>
 		<meta charset="utf-8" />
@@ -24,12 +15,12 @@
 
 	{{style: layouts/dashboard/styles.scss}}
 
+		<?php include __DIR__ . "/../../widgets/menu/Menu.php"; ?>
+
 		<div class="wrapper">
-			<?php include __DIR__ . "/../../widgets/menu/Menu.php"; ?>
 			<div class="main-content <?php if (isset($data?->path) && $data?->path == "/dashboard") { echo "overview-wrapper"; } ?>">
 				{{content}}
 			</div>
-			<?php include __DIR__ . "/../../widgets/nav/Nav.php"; ?>
 		</div>
 	</body>
 </html>
