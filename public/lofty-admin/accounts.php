@@ -149,7 +149,7 @@
 		?>
 		<div class="post-form">
 			<div class="response-box"><?php if($message != "") { echo $message; } ?></div>
-			<h4>Edit Category</h4>
+			<h4>Edit Account</h4>
 			<form method="POST" action="accounts.php?edit=post&post_id=<?php echo $_GET['post_id']; ?>&from_coupon=true" enctype="multipart/form-data" id="post-form">
 			<p class="post-title">
 					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Username</b>
@@ -187,7 +187,13 @@
 					<select name="type" id="">
 						<option value="facebook">Facebook</option>
 						<option value="instagram">Instagram</option>
+						<option value="tiktok">Tiktok</option>
 						<option value="twitter">Twitter</option>
+						<option value="reddit">Reddit</option>
+						<option value="twitter">Snapchat</option>
+						<option value="linkedin">LinkedIn</option>
+						<option value="gmail">Gmail</option>
+						<option value="quora">Quora</option>
 					</select>
 				</p>
 				
