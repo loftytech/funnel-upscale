@@ -26,18 +26,12 @@ class ProfileController extends Controller {
 		$user = new UserController($request->extras->user_id);
 		$Team = new Team();
 		$redis = new RedisService();
-		$Advert = new Advert();
 
         // $today_ref = $redis::get("today_ref", json: false);
         // if (!$today_ref) {
 			// $today_ref = DB::query('SELECT count(*) FROM referrals WHERE referrer_id=:referrer_id AND type="direct_Ref" AND date_created >= now() - INTERVAL 1 DAY', array(':referrer_id'=>$user->affiliate_id))[0]["count(*)"];
 			// $redis::set("today_ref", $today_ref, 3600, false);
 		// }
-
-		$site_notice = SiteInfoController::site_notice();
-
-		$embended = $Advert->where('type', 'embended')->order()->limit(1)->first();
-		$popup = $Advert->where('type', 'popup')->order()->limit(1)->first();
 
         $today_ref = 0;
 
@@ -63,11 +57,8 @@ class ProfileController extends Controller {
 			"user"=>$user,
 			"earnings"=>$earnings,
 			"team" => $team,
-			"site_notice" => $site_notice,
 			"path" => $request->path,
 			"earnings"=>$earnings,
-			"embended" => $embended,
-			"popup" => $popup
 		]);
 	}
 
