@@ -18,16 +18,15 @@
 	<header class="site-header <?php if (isset($data?->home)) { echo "home-header"; } else { echo "home-header"; } ?>">
 		<div class="top-bar">
 			<div class="logo">
-				<!-- <img src="/assets/img/anchor-banner.png" alt=""> -->
-				<!-- <h2>Anchor It</h2> -->
-				 <h2>Social Wap</h2>
+				<img src="/assets/img/logo.png" alt="">
+				 <h2>Logspalaz</h2>
 			</div>
 
 			<div class="site-nav">
 				<nav>
 					<div class="nav-logo">
-						<!-- <img src="/assets/img/anchor-banner.png" alt=""> -->
-						<h2>Social Wap</h2>
+						<img src="/assets/img/logo.png" alt="">
+						<h2>Logspalaz</h2>
 					</div>
 
 					<ul class="menu-links">
