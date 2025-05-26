@@ -17,17 +17,17 @@
 
 	<header class="site-header <?php if (isset($data?->home)) { echo "home-header"; } else { echo "home-header"; } ?>">
 		<div class="top-bar">
-			<div class="logo">
+			<a href="/" class="logo">
 				<img src="/assets/img/logo.png" alt="">
 				 <h2>Logspalaz</h2>
-			</div>
+			</a>
 
 			<div class="site-nav">
 				<nav>
-					<div class="nav-logo">
+					<a href="/" class="nav-logo">
 						<img src="/assets/img/logo.png" alt="">
 						<h2>Logspalaz</h2>
-					</div>
+					</a>
 
 					<ul class="menu-links">
 						<li><a href="/">Home</a></li>
