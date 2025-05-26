@@ -160,15 +160,15 @@
 				<p class="post-title">
 					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Select category</b>
 					<select name="type" id="">
-						<option value="facebook">Facebook</option>
-						<option value="instagram">Instagram</option>
-						<option value="tiktok">Tiktok</option>
-						<option value="twitter">Twitter</option>
-						<option value="reddit">Reddit</option>
-						<option value="snapchat">Snapchat</option>
-						<option value="linkedin">LinkedIn</option>
-						<option value="gmail">Gmail</option>
-						<option value="quora">Quora</option>
+						<option <?php if ($account->type == "facebook") { echo "selected"; } ?> value="facebook">Facebook</option>
+						<option <?php if ($account->type == "instagram") { echo "selected"; } ?> value="instagram">Instagram</option>
+						<option <?php if ($account->type == "tiktok") { echo "selected"; } ?> value="tiktok">Tiktok</option>
+						<option <?php if ($account->type == "twitter") { echo "selected"; } ?> value="twitter">Twitter</option>
+						<option <?php if ($account->type == "reddit") { echo "selected"; } ?> value="reddit">Reddit</option>
+						<option <?php if ($account->type == "snapchat") { echo "selected"; } ?> value="snapchat">Snapchat</option>
+						<option <?php if ($account->type == "linkedin") { echo "selected"; } ?> value="linkedin">LinkedIn</option>
+						<option <?php if ($account->type == "gmail") { echo "selected"; } ?> value="gmail">Gmail</option>
+						<option <?php if ($account->type == "quora") { echo "selected"; } ?> value="quora">Quora</option>
 					</select>
 				</p>
 				
