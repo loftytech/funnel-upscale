@@ -47,7 +47,7 @@ class HomeController extends Controller {
 
 		if ($account->type == "twitter") {
 			$prev_url = "https://x.com/";
-			$separator = ";";
+			$separator = ":";
 		}
 
 		foreach ($acount_list_arr as $value) {
