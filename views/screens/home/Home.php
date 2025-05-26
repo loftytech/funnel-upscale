@@ -5,8 +5,8 @@
     <div class="hero-wrapper">
         <div class="hero-content">
             <div class="text-content">
-                <h2>Transform Your Memories <br> into Meaningful Gifts!</h2>
-                <p>Explore our Royalty-Free Collection of African and Minority <br> Visuals, Framed to Perfection.</p>
+                <h2>Logspalaz: <br> Your One-stop Digital Shop!</h2>
+                <p>Logspalaz is a reliable platform for buying and selling digital products. Explore our marketplace for accounts, software, and promotional codes for popular social networks and services. Additionally, our platform offers mailing, promotion, and invitation services, allowing you to receive or provide support for your digital needs.</p>
 
                 <div class="actions">
                     <a href="/signup">
@@ -58,22 +58,22 @@
             </div>
 
             <ul>
-                <?php for ($i=0; $i < 6; $i++) { ?>
+                <?php foreach ($data->facebook as $facebook) { ?>
                     <li>
                         <img src="/assets/img/facebook-img.png" alt="">
                         <div class="info">
-                            <h3> USA 🇺🇸 FB | Has Get started/welcome dating/comfirm dating/dating mismatch. dating profile hasn't been activated  </h3>
+                            <h3><?php echo $facebook->category; ?></h3>
                             <div class="stock">
                                 <span>In Stock:</span>
-                                <b>34 qty.</b>
+                                <b><?php echo $facebook->stock; ?> qty.</b>
                             </div>
                             <div class="quantity">
                                 <span> Per Quantity:</span>
-                                <b>₦7,500.00 </b>
+                                <b>₦<?php echo $facebook->price; ?></b>
                             </div>
                         </div>
 
-                        <a href="#">View Accounts</a>
+                        <a href="/accounts/<?php echo $facebook->id; ?>">View Accounts</a>
                     </li>
                 <?php } ?>
             </ul>
@@ -90,18 +90,18 @@
             </div>
 
             <ul>
-                <?php for ($i=0; $i < 6; $i++) { ?>
+                <?php foreach ($data->twitter as $twitter) { ?>
                     <li>
                         <img src="/assets/img/twitter-img.png" alt="">
                         <div class="info">
-                            <h3>Twitter | 2024-2025 | 10-50 followers </h3>
+                            <h3><?php echo $twitter->category; ?></h3>
                             <div class="stock">
                                 <span>In Stock:</span>
-                                <b>34 qty.</b>
+                                <b><?php echo $twitter->stock; ?> qty.</b>
                             </div>
                             <div class="quantity">
                                 <span> Per Quantity:</span>
-                                <b>₦7,500.00 </b>
+                                <b>₦<?php echo $twitter->price; ?></b>
                             </div>
                         </div>
 
@@ -122,18 +122,18 @@
             </div>
 
             <ul>
-                <?php for ($i=0; $i < 6; $i++) { ?>
+                <?php foreach ($data->instagram as $instagram) { ?>
                     <li>
                         <img src="/assets/img/instagram-img.png" alt="">
                         <div class="info">
-                            <h3>instagram [5-7 years] | 200-600 followers  </h3>
+                            <h3><?php echo $instagram->category; ?></h3>
                             <div class="stock">
                                 <span>In Stock:</span>
-                                <b>34 qty.</b>
+                                <b><?php echo $instagram->stock; ?> qty.</b>
                             </div>
                             <div class="quantity">
                                 <span> Per Quantity:</span>
-                                <b>₦7,500.00 </b>
+                                <b>₦<?php echo $instagram->price; ?></b>
                             </div>
                         </div>
 

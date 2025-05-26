@@ -4,14 +4,13 @@ use App\Controllers\Controller;
 use App\Controllers\AuthController as Auth;
 use App\Controllers\CouponController;
 use App\Controllers\EarningsController;
-use App\Controllers\EbookController;
 use App\Controllers\GamesController;
+use App\Controllers\HomeController;
 use App\Controllers\MarketPlaceController;
 use App\Controllers\ProfileController;
 use App\Controllers\SharesController;
 use App\Controllers\SkillsController;
 use App\Controllers\TeamsController;
-use App\Controllers\WalletController;
 use App\Controllers\WithdrawalController;
 use App\Services\RedisService;
 
@@ -24,8 +23,12 @@ Route::get('/restricted', function($request) {
 	ProfileController::restrictedView($request);
 });
 
-Route::get('/', function() {
-	Controller::createView("screens/home/Home", ["home" => "true"]);
+Route::get('/', function($request) {
+	HomeController::homeView($request);
+});
+
+Route::get('/accounts/:id', function($request) {
+	HomeController::accountView($request);
 });
 
 Route::get('/signup', ['App\Middlewares\RateLimiter', 'log'], ['App\Controllers\AuthController', 'signupView']);
@@ -159,10 +162,6 @@ Route::get('/dashboard/team-dashboard', ['App\Middlewares\RateLimiter', 'log'], 
 	TeamsController::teamsView($request);
 });
 
-Route::get('/dashboard/ebooks', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	EbookController::ebookView($request);
-});
-
 Route::get('/dashboard/withdrawal', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
 	WithdrawalController::getView($request);
 });
@@ -190,17 +189,6 @@ Route::get('/logout', function($request) {
 	Auth::logout($request);
 });
 
-
-
-
-// Store
-Route::post('/dashboard/ebooks', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	EbookController::addEbook($request);
-});
-Route::get('/store/ebooks', ['App\Middlewares\RateLimiter', 'log'], function($request) {
-	EbookController::ebookStoreView($request);
-});
-
 // Route::get('/store/checkout/:ebookId', ['App\Middlewares\RateLimiter', 'log'], function($request) {
 // 	EbookController::checkoutView($request);
 // });
@@ -221,14 +209,6 @@ Route::get('/store/ebooks', ['App\Middlewares\RateLimiter', 'log'], function($re
 // 	EbookController::completeCheckout($request);
 // });
 
-
-// Member Dashboard
-Route::get('/member/dashboard', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	EbookController::memberEbookView($request);
-});
-Route::post('/member/ebook/download/:ebookId', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	EbookController::memberEbookDownload($request);
-});
 
 // Route::get('/404', function() {
 // 	// Index::CreateView("404");

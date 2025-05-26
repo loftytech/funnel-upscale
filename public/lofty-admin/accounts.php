@@ -2,7 +2,6 @@
 	include "header.php";
 	include '../../app/Framework/Utilities/Upload.php';
 
-	use App\Framework\Utilities\Upload;
 	use App\Models\Account;
 	use App\Models\Category;
 	use App\Models\UserModel;
@@ -24,16 +23,23 @@
 
 		$selected_sub_category = $Category->where('id', $_POST['category'])->first();
 
+		$account_list = $_POST['account-list'];
+		$account_list_arr = explode("\n", $account_list);
+		$account_list_filtered_arr = [];
+
+		foreach ($account_list_arr as $key => $value) {
+			$trimed_val = trim($value);
+			if (strlen($trimed_val) > 1) {
+				array_push($account_list_filtered_arr, $trimed_val);
+			}
+		}
+
 		$Account->create([
 			"id" => null,
-			"username" => $_POST['username'],
-			"password"=> $_POST['password'],
-			"fa_key"=> $_POST['fa_key'],
-			"mail"=> $_POST['mail'],
-			"mail_password"=> $_POST['mail_password'],
-			"recovery_email"=> $_POST['recovery_email'],
+			"price"=> $_POST['price'],
+			"body" => json_encode($account_list_filtered_arr),
+			"stock"=> count($account_list_filtered_arr),
 			"type"=> $_POST['type'],
-			"friends"=> $_POST['friends'],
 			"category"=> $selected_sub_category?->title ?? "",
 			"category_id"=> $_POST['category'],
 			"status" => "in_stock"
@@ -49,37 +55,11 @@
 			<div class="response-box"><?php if($message != "") { echo $message; } ?></div>
 			<h4>Add New Account</h4>
 			<form method="POST" action="accounts.php?action=create-post" enctype="multipart/form-data" id="post-form">
+			
 				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Username</b>
-					<input type="text" name="username" placeholder="Enter username" value="">
-				</p>
-				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Password</b>
-					<input type="text" name="password" placeholder="Enter password" value="">
-				</p>
-				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">2Fa Key</b>
-					<input type="text" name="fa_key" placeholder="Enter 2Fa key" value="">
-				</p>
-				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Mail</b>
-					<input type="text" name="mail" placeholder="Enter mail" value="">
-				</p>
-				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Mail Password</b>
-					<input type="text" name="mail_password" placeholder="Enter mail password" value="">
-				</p>
-				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Recovery Email</b>
-					<input type="text" name="recovery_email" placeholder="Enter recovery mail" value="">
-				</p>
-				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Friends</b>
-					<input type="text" name="friends" placeholder="Enter number of friends" value="">
-				</p>
-
-				</p>
-
+					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Price</b>
+					<input type="text" name="price" placeholder="Enter price">
+				</p>	
 				<p class="post-title">
 					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Select category</b>
 					<select name="type" id="">
@@ -88,7 +68,7 @@
 						<option value="tiktok">Tiktok</option>
 						<option value="twitter">Twitter</option>
 						<option value="reddit">Reddit</option>
-						<option value="twitter">Snapchat</option>
+						<option value="snapchat">Snapchat</option>
 						<option value="linkedin">LinkedIn</option>
 						<option value="gmail">Gmail</option>
 						<option value="quora">Quora</option>
@@ -102,6 +82,11 @@
 							<option value="<?php echo $category->id; ?>"><?php echo $category->title; ?></option>
 						<?php } ?>
 					</select>
+				</p>
+
+				<p class="post-title">
+					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Accounts</b>
+					<textarea wrap="off" name="account-list" id=""></textarea>
 				</p>
 
 				<p class="post-publish">
@@ -122,15 +107,25 @@
 	<?php } elseif (isset($_GET['edit']) == "post") {
 			if (isset($_POST['update'])) {
 
-				$CouponVendor->where('id', $_GET['post_id'])->update([
-					"username" => $_POST['username'],
-					"password"=> $_POST['password'],
-					"fa_key"=> $_POST['fa_key'],
-					"mail"=> $_POST['mail'],
-					"mail_password"=> $_POST['mail_password'],
-					"recovery_email"=> $_POST['recovery_email'],
+				
+				$selected_sub_category = $Category->where('id', $_POST['category'])->first();
+
+				$account_list = $_POST['account-list'];
+				$account_list_arr = explode("\n", $account_list);
+				$account_list_filtered_arr = [];
+
+				foreach ($account_list_arr as $key => $value) {
+					$trimed_val = trim($value);
+					if (strlen($trimed_val) > 1) {
+						array_push($account_list_filtered_arr, $trimed_val);
+					}
+				}
+
+				$Account->where('id', $_GET['post_id'])->update([
+					"price"=> $_POST['price'],
+					"body" => json_encode($account_list_filtered_arr),
+					"stock"=> count($account_list_filtered_arr),
 					"type"=> $_POST['type'],
-					"friends"=> $_POST['friends'],
 					"category"=> $selected_sub_category?->title ?? "",
 					"category_id"=> $_POST['category'],
 					"status" => "in_stock"
@@ -140,52 +135,26 @@
 
 			}
 			if (isset($_POST['delete'])) {
-				$coupon_vendor = $CouponVendor->where('id', $_GET['post_id'])->first();
+				$account = $Account->where('id', $_GET['post_id'])->first();
 
-				$CouponVendor->where('id', $coupon_vendor?->id)->remove();
-				$User->where('id', $coupon_vendor->id)->update([
-					"is_vendor"=> "yes"
-				]);
+				$Account->where('id', $account?->id)->remove();
 				header("Location: accounts.php");
 			}
 
 
 			$account = $Account->where('id', $_GET['post_id'])->first();
 
+			$acount_list_arr = json_decode($account->body);
+			$acount_list = implode("\n", $acount_list_arr);
+
 		?>
 		<div class="post-form">
 			<div class="response-box"><?php if($message != "") { echo $message; } ?></div>
 			<h4>Edit Account</h4>
 			<form method="POST" action="accounts.php?edit=post&post_id=<?php echo $_GET['post_id']; ?>&from_coupon=true" enctype="multipart/form-data" id="post-form">
-			<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Username</b>
-					<input type="text" name="username" placeholder="Enter username" value="<?php echo $account->username; ?>">
-				</p>
 				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Password</b>
-					<input type="text" name="password" placeholder="Enter password" value="<?php echo $account->password; ?>">
-				</p>
-				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">2Fa Key</b>
-					<input type="text" name="fa_key" placeholder="Enter 2Fa key" value="<?php echo $account->fa_key; ?>">
-				</p>
-				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Mail</b>
-					<input type="text" name="mail" placeholder="Enter mail" value="<?php echo $account->mail; ?>">
-				</p>
-				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Mail Password</b>
-					<input type="text" name="mail_password" placeholder="Enter mail password" value="<?php echo $account->mail_password; ?>">
-				</p>
-				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Recovery Email</b>
-					<input type="text" name="recovery_email" placeholder="Enter recovery mail" value="<?php echo $account->recovery_email; ?>">
-				</p>
-				<p class="post-title">
-					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Friends</b>
-					<input type="text" name="friends" placeholder="Enter number of friends" value="<?php echo $account->friends; ?>">
-				</p>
-
+					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Price</b>
+					<input type="text" name="price" placeholder="Enter price" value="<?php echo $account->price; ?>">
 				</p>
 
 				<p class="post-title">
@@ -196,7 +165,7 @@
 						<option value="tiktok">Tiktok</option>
 						<option value="twitter">Twitter</option>
 						<option value="reddit">Reddit</option>
-						<option value="twitter">Snapchat</option>
+						<option value="snapchat">Snapchat</option>
 						<option value="linkedin">LinkedIn</option>
 						<option value="gmail">Gmail</option>
 						<option value="quora">Quora</option>
@@ -210,6 +179,11 @@
 							<option <?php if ($account->category_id == $category->id) { echo "selected"; } ?>  value="<?php echo $category->id; ?>"><?php echo $category->title; ?></option>
 						<?php } ?>
 					</select>
+				</p>
+
+				<p class="post-title">
+					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Accounts</b>
+					<textarea wrap="off" name="account-list" id=""><?php echo $acount_list; ?></textarea>
 				</p>
 
 				<p class="post-publish">
@@ -235,10 +209,10 @@
 				<thead>
 					<tr>
 						<th>ID</th>
-						<th>username</th>
-						<th>friends</th>
-						<th>type</th>
-						<th>category</th>
+						<th>Category</th>
+						<th>Type</th>
+						<th>Stock</th>
+						<th>Price</th>
 						<th>Action</th>
 					</tr>
 				</thead>
@@ -248,10 +222,10 @@
 						foreach ($accounts as $account) {
 							echo '<tr>
 									<td>'.$account->id.'</td>
-									<td>'.$account->username.'</td>
-									<td>'.$account->friends.'</td>
-									<td>'.$account->type.'</td>
 									<td>'.$account->category.'</td>
+									<td>'.$account->type.'</td>
+									<td>'.$account->stock.'</td>
+									<td>'.$account->price.'</td>
 									<td><a href="accounts.php?edit=post&post_id='.$account->id.'">edit</a></td>
 								</tr>';
 						}
@@ -260,10 +234,10 @@
 				<tfoot>
 					<tr>
 						<th>ID</th>
-						<th>username</th>
-						<th>friends</th>
-						<th>type</th>
-						<th>category</th>
+						<th>Category</th>
+						<th>Type</th>
+						<th>Stock</th>
+						<th>Price</th>
 						<th>Action</th>
 					</tr>
 				</tfoot>
