@@ -13,7 +13,7 @@ class Account extends BaseModel {
         $schema->id();
         $schema->integer('price', 11);
         $schema->string('type', 64);
-        $schema->string('category', 64);
+        $schema->string('category', 1000);
         $schema->integer('category_id', 11);
         $schema->integer('stock',11);
         $schema->text('body');
