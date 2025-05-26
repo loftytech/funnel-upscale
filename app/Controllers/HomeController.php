@@ -43,9 +43,15 @@ class HomeController extends Controller {
 
 		$account_links = [];
 		$prev_url = "https://fb.com/";
+		$separator = "|";
+
+		if ($account->type == "twitter") {
+			$prev_url = "https://x.com/";
+			$separator = ";";
+		}
 
 		foreach ($acount_list_arr as $value) {
-			$data_arr = explode("|", $value);
+			$data_arr = explode($separator, $value);
 			if (count($data_arr) > 0) {
 				array_push($account_links, $prev_url . $data_arr[0]);
 			}
