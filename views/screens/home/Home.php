@@ -105,7 +105,7 @@
                             </div>
                         </div>
 
-                        <a href="#">View Accounts</a>
+                        <a href="/accounts/<?php echo $facebook->id; ?>">View Accounts</a>
                     </li>
                 <?php } ?>
             </ul>
