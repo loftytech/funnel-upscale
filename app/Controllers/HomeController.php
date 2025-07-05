@@ -60,6 +60,7 @@ class HomeController extends Controller {
 		self::createView("screens/accounts/Accounts", [
 			"home" => "true",
 			"type" => $account->type,
+			"account_id" => $account->id,
 			"category" => $account->category,
 			"price" => $account->price,
 			"stock" => $account->stock,

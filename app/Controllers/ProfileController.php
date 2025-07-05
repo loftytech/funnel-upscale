@@ -7,14 +7,12 @@ use App\Models\UserModel;
 use App\Framework\Utilities\Request;
 use App\Framework\Utilities\Response;
 use App\Models\ActivitySession;
-use App\Models\Advert;
 use App\Models\AffiliateModel;
 use App\Models\BankAccountModel;
 use App\Models\CouponModel;
-use App\Models\EarningsLogModel;
 use App\Models\Message;
+use App\Models\Order;
 use App\Models\SecondaryBankAccount;
-use App\Models\Team;
 use App\Models\TikTokProfile;
 use App\Models\TransferModel;
 use App\Services\EarningService;
@@ -24,8 +22,7 @@ use App\Services\ValidationService;
 class ProfileController extends Controller {
 	public static function dashboardView(Request $request) {
 		$user = new UserController($request->extras->user_id);
-		$Team = new Team();
-		$redis = new RedisService();
+		$Order = new Order();
 
         // $today_ref = $redis::get("today_ref", json: false);
         // if (!$today_ref) {
@@ -35,30 +32,12 @@ class ProfileController extends Controller {
 
         $today_ref = 0;
 
-		$team = null;
-		
-		if ($user->team_id != 0) {
-			$team = $Team->where('id', $user->team_id)->first();
-		}
-
-		$earnings = [
-			"earnings_hike" => $user->hike_balance,
-			"sales" => $user->referral_balance,
-			"first_level_spill" => $user->first_spill,
-			"second_level_spill" => $user->second_spill,
-			"today_ref" => $today_ref,
-			"total_ref" => $user->referrals,
-			"activity_earnings" => $user->points_balance,
-			"tiktok_earnings" => 0,
-			"total_earnings" => $user->total_earnings + $user->points_balance,
-		];
+		$orders = $Order->where('user_id', $user->user_id)->get();
 
 		self::useTemplate("screens/dashboard/Dashboard", "dashboard/dashboard", [
 			"user"=>$user,
-			"earnings"=>$earnings,
-			"team" => $team,
 			"path" => $request->path,
-			"earnings"=>$earnings,
+			"orders"=>$orders,
 		]);
 	}
 

@@ -1,3 +1,6 @@
+<?php 
+    use App\Models\Account;
+?>
 {{style: screens/dashboard/styles.scss}}
 <div class="dashboard">
     <div class="earnings-wrapper">
@@ -40,21 +43,28 @@
                 <li>S/N</li>
                 <li>Name</li>
                 <li>Type</li>
-                <li>Amount</li>
+                <li>Quantity</li>
                 <li>Cost</li>
                 <li>Total</li>
+                <li>Status</li>
                 <li>Action</li>
             </ul>
 
-            <?php for ($i=0; $i < 10; $i++) { ?>
+            <?php
+                 for ($i=0; $i < count($data->orders); $i++) {
+                    $Account = new Account();
+                    $order = $data->orders[$i];
+                    $account = $Account->where('id', $order->account_id)->first();
+                ?>
                 <ul class="body">
-                    <li>1</li>
-                    <li>3k Friends</li>
-                    <li>Facebook</li>
-                    <li>32</li>
-                    <li>4000</li>
-                    <li>9088</li>
-                    <li><a href="#">Export</a></li>
+                    <li><?php echo $order->id; ?></li>
+                    <li><?php echo $order->type; ?></li>
+                    <li><?php echo $account->category; ?></li>
+                    <li><?php echo $order->quantity; ?></li>
+                    <li><?php echo $order->price; ?></li>
+                    <li><?php echo $order->total; ?></li>
+                    <li><?php echo $order->status; ?></li>
+                    <li><a href="/orders/export?order_id=<?php echo $order->id; ?>">Export</a></li>
                 </ul>
             <?php } ?>
         </div>

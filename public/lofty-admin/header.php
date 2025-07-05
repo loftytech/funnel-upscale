@@ -63,7 +63,8 @@ ob_start();
 				<li><a href="index.php"><i class="fa fa-home"></i><span>dashboard</span></a></li>
 				<li><a href="accounts.php"><i class="fa-solid fa-message"></i><span>Accounts</span></a></li>
 				<li><a href="category.php"><i class="fa-solid fa-shop"></i><span>Categories</span></a></li>
-				<li><a href="post.php"><i class="fa fa-edit"></i><span>posts</span></a></li>
+				<li><a href="post.php"><i class="fa fa-edit"></i><span>Posts</span></a></li>
+				<li><a href="orders.php"><i class="fa fa-edit"></i><span>Orders</span></a></li>
 				<li><a href="menu.php"><i class="fa-regular fa-compass"></i><span>menu</span></a></li>
 				<li><a href="page.php"><i class="fa-solid fa-memo"></i><span>pages</span></a></li>
 				<li><a href="users.php"><i class="fas fa-user-friends"></i><span>users</span></a></li>

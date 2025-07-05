@@ -2,42 +2,106 @@
 	include "header.php";
 	include '../../app/Framework/Utilities/Upload.php';
 	include '../../app/Framework/Model/BaseModel.php';
-	include '../../app/Models/EbookModel.php';
 
 	use App\Framework\Database\Database as DB;
-	use App\Models\Product;
+	use App\Models\Account;
+	use App\Models\Category;
+	use App\Models\Order;
+	use App\Models\PurchasedAccount;
+	use App\Models\UserModel;
 
 	$message = "";
-	$ebook = new Product();
+	$Order = new Order();
+	$Account = new Account();
+	$Category = new Category();
+	$User = new UserModel();
+	$PurchasedAccount = new PurchasedAccount();
 
 	if ($role == "lofty-sub-admin") {
 		header("Location: index.php");
+	}
+
+	function removeItemsByCount(array $list, int $count): array {
+		// Ensure we don't exceed the array length
+		$count = min($count, count($list));
+	
+		// Get the items to remove
+		$removed = array_slice($list, 0, $count);
+	
+		// Get the remaining items
+		$modified = array_slice($list, $count);
+	
+		return [
+			'modified' => $modified,
+			'removed' => $removed
+		];
 	}
 
 	if (isset($_POST['apply']) && isset($_POST['checkbox'])) {
 		$approval_ids = $_POST['checkbox'];
 		if ($_POST['operation'] == "approve") {
 			foreach ($approval_ids as $approval_id) {
-				$ebook->where('id', $approval_id)->update([
-					'status'=>'active'
-				]);
+				$order = $Order->where('id', $approval_id)->first();
+				$account = $Account->where('id', $order->account_id)->first();
+				if ($order->status != "paid") {
+
+					if ($order->quantity > $account->stock) {
+						echo "Quantity more than available stock: $account->stock for product id: $approval_id <br />";
+					}
+	
+					
+					$acount_list_arr = json_decode($account->body);
+					$acct_arr = removeItemsByCount($acount_list_arr, $order->quantity);
+					
+					
+					$stock = count($acct_arr["modified"]);
+					$Account->where('id', $order->account_id)->update([
+						"body" => json_encode($acct_arr["modified"]),
+						"stock"=> $stock,
+						"status" => $stock > 0 ? "in_stock" : "out_of_stock"
+					]);
+	
+					$PurchasedAccount->create([
+						"id" => null,
+						"order_id" => $order->id,
+						"user_id" => $order->user_id,
+						"type" => $order->type,
+						"price" => $account->price,
+						"category" => $account->category,
+						"category_id" => $account->category_id,
+						"body" => json_encode($acct_arr["removed"])
+					]);
+	
+					$Order->where('id', $approval_id)->update([
+						'status'=>'paid'
+					]);
+					
+					echo "success";
+					
+				} else {
+					echo "order already marked as paid!";
+				}
 			}
 		}
 		if ($_POST['operation'] == "pending") {
 			foreach ($approval_ids as $approval_id) {
-				$ebook->where('id', $approval_id)->update([
+				$Order->where('id', $approval_id)->update([
 					'status'=>'pending'
 				]);
 			}
+
+			
+			echo "success";
 		}
 
 		if ($_POST['operation'] == "delete") {
 			foreach ($approval_ids as $approval_id) {
-				$ebook->where('id', $approval_id)->remove();
+				$Order->where('id', $approval_id)->remove();
 			}
+			
+			echo "success";
 		}
 
-		echo "success";
 	}
 
 	if (isset($_GET['query'])) {
@@ -56,10 +120,10 @@
 
 		$starting_limit_number = ($page-1)*$num_of_items_per_page;
 		$page_limit = $starting_limit_number . " , " . $num_of_items_per_page;
-		$ebooks = DB::query('SELECT * FROM products WHERE title=:query', array(':query'=>$_GET['query']));
+		$orders = DB::query('SELECT * FROM products WHERE title=:query', array(':query'=>$_GET['query']));
 
 	} else {
-		$num_of_items = $ebook->count();
+		$num_of_items = $Order->count();
 		$num_of_items_per_page = 20;
 
 		$number_of_pages = ceil($num_of_items/$num_of_items_per_page);
@@ -76,7 +140,7 @@
 
 		$page_limit = $starting_limit_number . " , " . $num_of_items_per_page;
 
-		$ebooks = $ebook->limit($page_limit)->order()->get();
+		$orders = $Order->limit($page_limit)->order()->get();
 
 	}
 ?>
@@ -84,13 +148,13 @@
 	<h2>Market Place</h2>
 
 	<div class="header-section">
-		<h6><?php echo count((array) $ebooks); ?> Items</h6>
-		<form method="GET" action="market.php">
+		<h6><?php echo count((array) $orders); ?> Items</h6>
+		<form method="GET" action="orders.php">
 			<input type="text" name="query">
 			<button type="submit" name="search">search</button>
 		</form>
 	</div>
-<form method="POST" action="market.php">
+<form method="POST" action="orders.php">
 	<div class="table-wrapper">
 		<table>
 			<thead>
@@ -99,30 +163,34 @@
 						<input class="check-all" type="checkbox">
 					</th>
 					<th>ID</th>
-					<th>Cover</th>
-					<th>Title</th>
+					<th>Full name</th>
+					<th>Type</th>
+					<th>Category</th>
+					<th>Quantity</th>
 					<th>Price</th>
-					<th>status</th>
+					<th>Total</th>
+					<th>Status</th>
 				</tr>
 			</thead>
 
 			<tbody>
 				<?php
-					foreach ($ebooks as $ebook_data) {
-						$img_url = "/assets/img/default-img.png";
-						if ($ebook_data->preview) {
-							$img_url = '/assets/files/img/'.$ebook_data->preview;
-						}
+					foreach ($orders as $order) {
+						$account = $Account->where('id', $order->account_id)->first();
+						$user = $User->where('id', $order->user_id)->first();
 
 						echo '<tr>
 								<td>
-									<input type="checkbox" class="selected-box" name="checkbox[]" value="'.$ebook_data->id.'">
+									<input type="checkbox" class="selected-box" name="checkbox[]" value="'.$order->id.'">
 								</td>
-								<td>'.$ebook_data->id.'</td>
-								<td><img src="'.$img_url.'" alt="cover" /></td>
-								<td>'.$ebook_data->title.'</td>
-								<td>$'.round($ebook_data->price/500, 2).'</td>
-								<td>'.$ebook_data->status.'</td>
+								<td>'.$order->id.'</td>
+								<td>'.$user->first_name . ' ' . $user->last_name .'</td>
+								<td>'.$order->type.'</td>
+								<td>'.$account->category.'</td>
+								<td>'.$order->quantity.'</td>
+								<td>'.$order->price.'</td>
+								<td>'.$order->total.'</td>
+								<td>'.$order->status.'</td>
 							</tr>';
 					}
 				?>
@@ -133,10 +201,13 @@
 						<input class="check-all-2" type="checkbox">
 					</th>
 					<th>ID</th>
-					<th>Cover</th>
-					<th>Title</th>
+					<th>Full name</th>
+					<th>Type</th>
+					<th>Category</th>
+					<th>Quantity</th>
 					<th>Price</th>
-					<th>status</th>
+					<th>Total</th>
+					<th>Status</th>
 				</tr>
 			</tfoot>
 		</table>

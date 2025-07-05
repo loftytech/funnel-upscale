@@ -7,6 +7,7 @@ use App\Controllers\EarningsController;
 use App\Controllers\GamesController;
 use App\Controllers\HomeController;
 use App\Controllers\MarketPlaceController;
+use App\Controllers\OrderController;
 use App\Controllers\ProfileController;
 use App\Controllers\SharesController;
 use App\Controllers\SkillsController;
@@ -37,6 +38,12 @@ Route::post('/signup', ['App\Middlewares\RateLimiter', 'log'], ['App\Controllers
 Route::get('/signin', ['App\Middlewares\RateLimiter', 'log'], ['App\Controllers\AuthController', 'loginView']);
 Route::post('/signin', ['App\Middlewares\RateLimiter', 'log'], ['App\Controllers\AuthController', 'login']);
 
+
+// Orders
+
+Route::get('/orders/export', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
+	OrderController::exportAccount($request);
+});
 
 // Post
 Route::get('/post/:postId', ['App\Middlewares\RateLimiter', 'log'], function($request) {
@@ -106,15 +113,6 @@ Route::get('/dashboard', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewar
 Route::get('/dashboard/tiktok-pay', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
 	ProfileController::tikTokPayView($request);
 });
-
-Route::get('/dashboard/market-place', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	MarketPlaceController::marketPlaceView($request);
-});
-
-Route::get('/dashboard/market-place/:id', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	MarketPlaceController::productView($request);
-});
-
 Route::get('/dashboard/profile', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
 	ProfileController::profileView($request);
 });
@@ -129,27 +127,6 @@ Route::post('/dashboard/skills/join/:course', ['App\Middlewares\RateLimiter', 'l
 
 Route::get('/dashboard/pairs', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
 	SharesController::dashboardView($request);
-});
-
-
-// Games
-Route::get('/dashboard/game/verify', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	GamesController::verifyGame($request);
-});
-Route::get('/dashboard/game/share', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	GamesController::shareView($request);
-});
-
-Route::get('/dashboard/games', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	GamesController::dashboardView($request);
-});
-
-Route::get('/dashboard/games/tap-game', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	GamesController::tapGameView($request);
-});
-
-Route::get('/dashboard/games/squid-game', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	GamesController::squidGameView($request);
 });
 
 
@@ -172,11 +149,6 @@ Route::get('/dashboard/wallet', ['App\Middlewares\RateLimiter', 'log'], ['App\Mi
 Route::get('/dashboard/notifications', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function() {
 	Controller::useTemplate("screens/notifications/Notifications", "dashboard/dashboard");
 });
-
-Route::get('/market-place', ['App\Middlewares\RateLimiter', 'log'], function($request) {
-	MarketPlaceController::storeView($request);
-});
-
 
 Route::get('/dashboard/activities', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
 	EarningsController::activitiesEarningsView($request);

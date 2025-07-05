@@ -14,7 +14,7 @@ $redis = new RedisService();
 $redis::init();
 
 // Teams
-Route::post('/v1/team/create', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], [App\Controllers\TeamsController::class, 'createTeam']);
+Route::post('/v1/order/init', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], [App\Controllers\OrderController::class, 'initOrder']);
 Route::post('/v1/team/join', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], [App\Controllers\TeamsController::class, 'joinTeam']);
 // Route::delete('/v1/team/member/remove', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], [App\Controllers\TeamsController::class, 'removeTeamMember']);
 Route::post('/v1/team/invite/accept', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], [App\Controllers\TeamsController::class, 'acceptRequest']);
