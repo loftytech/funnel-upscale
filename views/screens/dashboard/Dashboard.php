@@ -76,7 +76,6 @@
                 <li>Name</li>
                 <li>Type</li>
                 <li>Quantity</li>
-                <li>Cost</li>
                 <li>Total</li>
                 <li>Status</li>
                 <li>Action</li>
@@ -93,7 +92,6 @@
                     <li><?php echo $order->type; ?></li>
                     <li><?php echo $account->category; ?></li>
                     <li><?php echo $order->quantity; ?></li>
-                    <li><?php echo $order->price; ?></li>
                     <li><?php echo $order->total; ?></li>
                     <li><?php echo $order->status; ?></li>
                     <li><a href="/orders/export?order_id=<?php echo $order->id; ?>">Export</a></li>

@@ -106,6 +106,9 @@
                     :nth-child(2) {
                         width: 100px;
                     }
+                    :nth-child(3) {
+                        width: 200px;
+                    }
                 }
             }
 
@@ -124,6 +127,7 @@
                     font-size: 14px;
                     font-weight: 400;
                     white-space: nowrap;
+                    text-overflow: ellipsis;
 
                     :first-child {
                         width: 30px;
@@ -131,6 +135,11 @@
 
                     :nth-child(2) {
                         width: 100px;
+                    }
+
+
+                    :nth-child(3) {
+                        width: 200px;
                     }
 
                     :last-child {
