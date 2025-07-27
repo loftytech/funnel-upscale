@@ -77,6 +77,22 @@
             height: 100vh;
             z-index: 9999;
 
+
+            .nav-logo {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 15px 15px 10px 15px;
+                img {
+                    height: 30px !important;
+                }
+                h2 {
+                    color: #222;
+                    font-size: 16px;
+                    font-weight: 600;
+                }
+            }
+
             ::before {
                 content: '';
                 display: block;
