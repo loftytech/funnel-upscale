@@ -17,7 +17,7 @@
             </div>
 
             <div class="img-content">
-                <img src="/assets/img/hero-img.png" alt="">
+                <img src="/assets/img/hero-img.jpeg" alt="">
             </div>
         </div>
     </div>
@@ -27,23 +27,23 @@
     <div class="features-wrapper">
         <div class="features-content">
             <h2>Discover How It Works</h2>
-            <h5>Learn How We Turn Your Ideas into Stunning Creations</h5>
+            <!-- <h5>Learn How We Turn Your Ideas into Stunning Creations</h5> -->
 
             <ul>
                 <li>
                     <h3>Step 1</h3>
-                    <h4>Upload Photos Instantly</h4>
-                    <p>Upload your photos effortlessly from your smartphone, tablet, or computer in just seconds.</p>
+                    <h4>Register to create a profile</h4>
+                    <!-- <p>Upload your photos effortlessly from your smartphone, tablet, or computer in just seconds.</p> -->
                 </li>
                 <li>
                     <h3>Step 2</h3>
-                    <h4>Seamlessly Import from Instagram</h4>
-                    <p>Easily import your favorite images directly from Instagram with a simple click.</p>
+                    <h4>Browse through social media account categories</h4>
+                    <!-- <p>Easily import your favorite images directly from Instagram with a simple click.</p> -->
                 </li>
                 <li>
                     <h3>Step 3</h3>
-                    <h4> Streamline from Any Device</h4>
-                    <p>Access and send your photos conveniently from any device, ensuring a smooth and efficient process from start to finish.</p>
+                    <h4>Get access to preferred account</h4>
+                    <!-- <p>Access and send your photos conveniently from any device, ensuring a smooth and efficient process from start to finish.</p> -->
                 </li>
             </ul>
         </div>
