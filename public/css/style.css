@@ -72,6 +72,7 @@ a {
 body {
 	background: var(--bg-color);
 	max-width: 100vw;
+	scroll-behavior: smooth;
 }
 img {
 	display: block;

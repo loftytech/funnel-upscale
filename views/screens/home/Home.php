@@ -49,7 +49,7 @@
         </div>
     </div>
 
-    <div class="product-wrapper">
+    <div id="accounts" class="product-wrapper">
         <div class="product-content">
             <div class="header">
                 <h2>FACEBOOK</h2>

@@ -15,15 +15,11 @@ $redis::init();
 
 // Teams
 Route::post('/v1/order/init', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], [App\Controllers\OrderController::class, 'initOrder']);
-Route::post('/v1/team/join', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], [App\Controllers\TeamsController::class, 'joinTeam']);
-// Route::delete('/v1/team/member/remove', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], [App\Controllers\TeamsController::class, 'removeTeamMember']);
-Route::post('/v1/team/invite/accept', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], [App\Controllers\TeamsController::class, 'acceptRequest']);
-Route::post('/v1/team/invite/decline', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], [App\Controllers\TeamsController::class, 'declineRequest']);
+Route::post('/v1/payment/init', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], [App\Controllers\PaymentController::class, 'initPayment']);
 
 
 
 // Market Place
-Route::post('/v1/product/add', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], [App\Controllers\MarketPlaceController::class, 'addProduct']);
 
 Route::post('/v1/wallet/topup', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'check'], function($request) {
 	WalletController::topUp($request);

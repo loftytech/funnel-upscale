@@ -58,10 +58,30 @@
         </div>
     </div>
 
+    <div class="fund-wrapper">
+        <div class="content">
+            <div class="select-method">
+                <h4>Select payment method</h4>
+                <ul>
+                    <li class="manual-transfer">
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                        <span>Wallet Payment</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </li>
+                    <li class="crypto-payment">
+                        <i class="fa-solid fa-coins"></i>
+                        <span>Crypto Payment</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
 </div>
 
 
 <script>
+{
     let quantity = 0;
     let total = 0;
     let price = <?php echo $data->price; ?>;
@@ -107,8 +127,30 @@
 
     const checkout_btn = document.querySelector(".ckeckout-btn")
 
-    checkout_btn.addEventListener('click', async (e) => {
+    const fund_wallet = document.querySelector(".fund-wrapper")
+    const manual_transfer_btn = document.querySelector(".manual-transfer")
+    const crypto_payment_btn = document.querySelector(".crypto-payment")
+    const payment_method = fund_wallet.querySelector(".select-method")
+
+    checkout_btn.addEventListener('click', e => {
         e.preventDefault()
+
+        fund_wallet.style.display = "flex"
+    })
+
+    fund_wallet.addEventListener('click', e => {
+        e.preventDefault()
+
+        if (e.target == fund_wallet) {
+            fund_wallet.style.display = "none"
+            payment_method.style.display = "block"
+            confirm_modal.style.display = "none"
+        }
+    })
+
+    manual_transfer_btn.addEventListener('click', async (e) => {
+        e.preventDefault()
+        fund_wallet.style.display = "none"
 
         try {
             checkout_btn.classList.add("btn-loader");
@@ -134,4 +176,11 @@
             Message.error(err.message ?? "An error occurred")
         }
     })
+
+
+    crypto_payment_btn.addEventListener('click', e => {
+        e.preventDefault()
+        Message.error("Temporarily unavailable")
+    })
+}
 </script>

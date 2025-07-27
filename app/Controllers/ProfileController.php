@@ -12,32 +12,28 @@ use App\Models\BankAccountModel;
 use App\Models\CouponModel;
 use App\Models\Message;
 use App\Models\Order;
+use App\Models\Payment;
 use App\Models\SecondaryBankAccount;
-use App\Models\TikTokProfile;
-use App\Models\TransferModel;
 use App\Services\EarningService;
 use App\Services\RedisService;
-use App\Services\ValidationService;
 
 class ProfileController extends Controller {
 	public static function dashboardView(Request $request) {
-		$user = new UserController($request->extras->user_id);
+		$User = new UserModel();
+		$user = $User->where('id', $request->extras->user_id)->first();
 		$Order = new Order();
+		$Payment = new Payment();
 
-        // $today_ref = $redis::get("today_ref", json: false);
-        // if (!$today_ref) {
-			// $today_ref = DB::query('SELECT count(*) FROM referrals WHERE referrer_id=:referrer_id AND type="direct_Ref" AND date_created >= now() - INTERVAL 1 DAY', array(':referrer_id'=>$user->affiliate_id))[0]["count(*)"];
-			// $redis::set("today_ref", $today_ref, 3600, false);
-		// }
-
-        $today_ref = 0;
-
-		$orders = $Order->where('user_id', $user->user_id)->get();
+		$orders = $Order->where('user_id', $user->id)->get();
+		$total_payments = $Payment->where('user_id', $user->id)->count();
+		$pending_payments = $Payment->where('user_id', $user->id)->and('status', 'pending')->count();
 
 		self::useTemplate("screens/dashboard/Dashboard", "dashboard/dashboard", [
 			"user"=>$user,
 			"path" => $request->path,
 			"orders"=>$orders,
+			"total_payments"=> $total_payments,
+			"pending_payments"=> $pending_payments,
 		]);
 	}
 
@@ -98,7 +94,6 @@ class ProfileController extends Controller {
 		}
 
 		$user = new UserModel();
-		$transfer = new TransferModel();
 
 		if ($amount >= 6000) {
 			if ($amount) {
@@ -322,37 +317,6 @@ class ProfileController extends Controller {
 		Response::view("screens/dashboard/tiktok_pay/TikTokPay", layout: "dashboard/dashboard", data: ["user"=>$user, "path" => $request->path]);
     }
 
-	public static function submitTikTokProfile (Request $request) {
-		$user_id = $request->extras->user_id;
-		$req_data = $request->body;
-		$TikTokProfile =  new TikTokProfile();
-
-		$Validator = new ValidationService((array) $req_data);
-
-		$Validator->rule("handle", "required|min:3|max:200");
-		$Validator->rule("link", "required|min:3|max:200");
-		$Validator->rule("name", "required|min:3|max:200");
-
-		if (!$Validator->validate()) {
-            Response::send([
-                'message'=> $Validator->message,
-                'status'=>0
-            ], 400);
-        }
-
-		$TikTokProfile->create([
-			"id" => null,
-			"user_id" => $user_id,
-			"handle" => $req_data->name,
-			"link" => $req_data->link,
-			"fullname" => $req_data->name
-		]);
-
-		Response::send([
-			"status"=>1,
-			"message" => "TikTok profile submited successfully"
-		]);
-	}
 
 	public static function restrictedView(Request $request) {
         if(!empty($_SERVER['HTTP_CLIENT_IP'])) { 

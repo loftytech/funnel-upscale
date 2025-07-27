@@ -7,6 +7,7 @@ use App\Framework\Utilities\Response;
 use App\Models\Account;
 use App\Models\Order;
 use App\Models\PurchasedAccount;
+use App\Models\UserModel;
 
 class OrderController extends Controller {
 
@@ -19,6 +20,8 @@ class OrderController extends Controller {
 
 		$Order = new Order();
 		$Account = new Account();
+		$User = new UserModel();
+		$PurchasedAccount = new PurchasedAccount();
 
 		$account = $Account->where('id', $account_id)->first();
 
@@ -46,6 +49,46 @@ class OrderController extends Controller {
 
 		$total_cost = $quantity * $account->price;
 
+		$user = $User->where('id', $user_id)->first();
+		if ($total_cost > $user->balance) {
+			Response::send([
+				"status"=>0,
+				"message" => "Insufficient wallet balance"
+			], 400);
+		}
+
+
+
+		function removeItemsByCount(array $list, int $count): array {
+			// Ensure we don't exceed the array length
+			$count = min($count, count($list));
+		
+			// Get the items to remove
+			$removed = array_slice($list, 0, $count);
+		
+			// Get the remaining items
+			$modified = array_slice($list, $count);
+		
+			return [
+				'modified' => $modified,
+				'removed' => $removed
+			];
+		}
+		
+
+		
+		$acount_list_arr = json_decode($account->body);
+		$acct_arr = removeItemsByCount($acount_list_arr, $quantity);
+		
+		
+		$stock = count($acct_arr["modified"]);
+		$Account->where('id', $account_id)->update([
+			"body" => json_encode($acct_arr["modified"]),
+			"stock"=> $stock,
+			"status" => $stock > 0 ? "in_stock" : "out_of_stock"
+		]);
+
+
 		$Order->create([
 			"id"=>null,
 			"user_id"=> $user_id,
@@ -54,8 +97,24 @@ class OrderController extends Controller {
 			"quantity"=> $quantity,
 			"total"=> $total_cost,
 			"price"=> $account->price,
-			"status"=>"pending"
+			"status"=>"paid"
 		]);
+
+		$order = $Order->where('user_id', $user_id)->order()->first();
+
+		$PurchasedAccount->create([
+			"id" => null,
+			"order_id" => $order->id,
+			"user_id" => $user_id,
+			"type" => $account->type,
+			"price" => $account->price,
+			"category" => $account->category,
+			"category_id" => $account->category_id,
+			"body" => json_encode($acct_arr["removed"])
+		]);
+
+
+		$User->where('id', $user_id)->decrement('balance', $total_cost)->update();
 
 		$message = "<span class='success'>Order created successfully</span>";
 		Response::send([

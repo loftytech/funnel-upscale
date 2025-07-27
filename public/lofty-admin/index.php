@@ -75,44 +75,7 @@
 			?>
 		</div>
 
-		<div class="registration-stats">
-			<h4>Top 200 Referrals</h4>
-			<div class="stats-head"><span>Affiliate</span><span>Referrals</span></div>
-			<?php 
-				$contest_users = DB::query('SELECT user_id, referrals FROM affiliates ORDER BY referrals DESC LIMIT 200');
 
-				if ($role == "lofty-super-admin") {
-					$contest_users = DB::query('SELECT user_id, referrals FROM affiliates ORDER BY referrals DESC LIMIT 200');
-				} else {
-					$contest_users = DB::query('SELECT user_id, referrals FROM affiliates WHERE user_id > 1 ORDER BY referrals DESC LIMIT 200');
-				}
-
-				foreach ($contest_users as $contest_user) {
-					$user = DB::query('SELECT username FROM users WHERE id=:user_id', array(':user_id'=>$contest_user['user_id']))[0];
-
-					echo "<div class='items'><span>".$user['username']."</span><span class='right'>".$contest_user['referrals']."</span></div>";
-				}
-			?>
-		</div>
-
-		<div class="registration-stats">
-			<h4>Referral Contest (Top 50)</h4>
-			<div class="stats-head"><span>Affiliate</span><span>Referrals</span></div>
-			<?php 
-
-				if ($role == "lofty-super-admin") {
-					$contest_users = DB::query('SELECT user_id, ref_contest FROM affiliates ORDER BY ref_contest DESC LIMIT 50');
-				} else {
-					$contest_users = DB::query('SELECT user_id, ref_contest FROM affiliates WHERE user_id > 1 ORDER BY ref_contest DESC LIMIT 50');
-				}
-
-				foreach ($contest_users as $contest_user) {
-					$user = DB::query('SELECT username FROM users WHERE id=:user_id', array(':user_id'=>$contest_user['user_id']))[0];
-
-					echo "<div class='items'><span>".$user['username']."</span><span class='right'>".$contest_user['ref_contest']."</span></div>";
-				}
-			?>
-		</div>
 	</div>
 </div>
 

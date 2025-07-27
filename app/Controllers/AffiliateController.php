@@ -21,7 +21,7 @@ class AffiliateController {
     public $date_registered;
     public $type;
     public $rate;
-    public $is_vendor;
+    public $balance;
     public $is_locked;
 
     public $affiliate_id;
@@ -94,7 +94,7 @@ class AffiliateController {
         $this->verified_email = $user?->verified_email;
         $this->verified_phone = $user?->verified_phone;
         $this->date_registered = $user?->date_created;
-        $this->is_vendor = $user?->is_vendor == "yes";
+        $this->balance = $user?->balance;
         $this->is_locked = $user?->is_locked == "yes";
         $this->rate = $user?->country == "nigeria" ? 1000 : 1000;
 
@@ -208,7 +208,7 @@ class AffiliateController {
             'verified_phone'=> $this->verified_phone,
             'country'=> $this->country,
             'tracked_country'=> $this->country,
-            'is_vendor' => $this->is_vendor,
+            'balance' => $this->balance,
             'is_locked' => $this->is_locked,
             'currency_symbol' => $this->currency_symbol,
             'currency_code' => $this->currency_code,

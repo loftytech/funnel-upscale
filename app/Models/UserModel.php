@@ -23,8 +23,7 @@ class UserModel extends BaseModel {
         $schema->string('verified_phone', 10);
         $schema->string('country');
         $schema->string('tracked_country');
-        $schema->string('skill');
-        $schema->string('is_vendor');
+        $schema->integer('balance', 11);
         $schema->string('is_locked');
         $schema->create();
     }
