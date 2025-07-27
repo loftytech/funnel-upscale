@@ -5,14 +5,14 @@
     <div class="top-bar">
         <a href="/dashboard" class="logo">
             <img src="/assets/img/logo.png" alt="">
-                <h2>Social Wap</h2>
+                <h2>Logspalaz</h2>
         </a>
 
         <div class="site-nav">
             <nav>
                 <a href="/dashboard" class="nav-logo">
                     <img src="/assets/img/logo.png" alt="">
-                    <h2>Social Wap</h2>
+                    <h2>Logspalaz</h2>
                 </a>
 
                 <ul class="menu-links">
