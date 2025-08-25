@@ -25,7 +25,13 @@
         </div>
 
         <div class="meta">
+            <img src="/assets/svg/search-icon.svg" alt="">
+            <img src="/assets/svg/bell-icon.svg" alt="">
 
+            <div class="profile">
+                <span>A</span>
+                <img src="/assets/svg/down-icon.svg" alt="">
+            </div>
         </div>
 
         <div class="toggle-menu">
