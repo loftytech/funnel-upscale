@@ -16,35 +16,60 @@
 	{{style: widgets/header/header.styles.scss}}
 
 
-	<header class="site-header <?php if (isset($data?->home)) { echo "home-header"; } else { echo "home-header"; } ?>">
-		<div class="top-bar">
-			<a href="/" class="logo">
-				<img src="/assets/img/logo.png" alt="">
-				 <h2>Logspalaz</h2>
-			</a>
+	<header class="site-header <?php if (isset($data?->is_home)) { echo "home-header"; } ?>">
+		<div class="header-content">
+			<div class="top-bar">
+				<a href="/" class="logo">
+					<img src="/assets/img/logo.png" alt="">
+					<h2>Logspalaz</h2>
+				</a>
 
-			<div class="site-nav">
-				<nav>
-					<a href="/" class="nav-logo">
-						<img src="/assets/img/logo.png" alt="">
-						<h2>Logspalaz</h2>
-					</a>
+				<div class="site-nav">
+					<nav>
+						<a href="/" class="nav-logo">
+							<img src="/assets/img/logo.png" alt="">
+							<h2>Logspalaz</h2>
+						</a>
 
-					<ul class="menu-links">
-						<li><a href="/">Home</a></li>
-						<li><a href="/post/about-us">About Us</a></li>
-						<li><a href="/dashboard">Profile</a></li>
-					</ul>
-					<ul class="auth-menu">
-						<li><a href="/signin">Login</a></li>
-						<li><a href="/signup">Signup</a></li>
-					</ul>
-				</nav>
+						<ul class="menu-links">
+							<li><a href="/">Home</a></li>
+							<li><a href="/post/about-us">About Us</a></li>
+							<li><a href="/dashboard">Profile</a></li>
+						</ul>
+						<ul class="auth-menu">
+							<li><a href="/signin">Login</a></li>
+							<li><a href="/signup">Get Started</a></li>
+						</ul>
+					</nav>
+				</div>
+
+				<div class="toggle-menu">
+					<span></span>
+				</div>
 			</div>
 
-			<div class="toggle-menu">
-				<span></span>
-			</div>
+			<?php if (isset($data->is_home)) { ?>
+				<div class="hero-wrapper">
+					<div class="hero-content">
+						<div class="text-content">
+							<span class="meta">Digital Shop</span>
+							<h2>Logspalaz: <br> Your One-stop Digital Shop!</h2>
+							<p>Logspalaz is a reliable platform for buying and selling digital products. Explore our marketplace for accounts, software, and promotional codes for popular social networks and services. Additionally, our platform offers mailing, promotion, and invitation services, allowing you to receive or provide support for your digital needs.</p>
+
+							<div class="actions">
+								<a href="/signup">
+									<span>Get Started</span>
+									<i class="fa-solid fa-arrow-right"></i>
+								</a>
+							</div>
+						</div>
+
+						<div class="img-content">
+							<img src="/assets/img/hero-img.png" alt="">
+						</div>
+					</div>
+				</div>
+			<?php } ?>
 		</div>
 	</header>
 

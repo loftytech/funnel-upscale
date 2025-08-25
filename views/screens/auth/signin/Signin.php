@@ -3,18 +3,16 @@
 <div class="wrapper">
     <div class="form-wrapper">
         <form class="form-container" method="POST" action="<?php echo $data->path; ?>">
-            <h2>Welcome back!</h2>
-            <a class="meta" href="/signup">
-                <span>Don't have an account? </span>
-                <span>sign up</span>
-            </a>
+            <h2>Welcome Back to Logspalaz</h2>
+            <h6>Welcome back! Sign in to continue discovering digital deals, manage your account, and get support when you need it.</h6>
+           
             <div class="input-sec">
                 <label for="#">Username / Email</label>
-                <input name="username" type="text" placeholder="Username or email address" />
+                <input name="username" type="text" />
             </div>
             <div class="input-sec">
                 <label for="#">Password</label>
-                <input name="password" type="password" placeholder="Password" />
+                <input name="password" type="password" />
             </div>
             <div class="forgot-pass">
                 <a href="/password/forgot">forgot password?</a>
@@ -23,6 +21,11 @@
             <input type="hidden" name="nocsrf" value="<?php echo $_SESSION['token'] ?? ""; ?>">
 
             <button class="signin-btn">Sign in</button>
+
+            <a class="meta" href="/signup">
+                <span>Don't have an account? </span>
+                <span>sign up</span>
+            </a>
         </form>
     </div>
 </div>

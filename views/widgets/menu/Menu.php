@@ -16,16 +16,16 @@
                 </a>
 
                 <ul class="menu-links">
-                    <li class="fund-wallet-btn"><a href="#">Fund Wallet</a></li>
-                    <li><a href="#">Profile</a></li>
+                    <li><a class="active" href="#">home</a></li>
                     <li><a href="/#accounts">Accounts</a></li>
                     <li><a href="#">Orders</a></li>
                     <li><a href="#">Payments</a></li>
                 </ul>
-                <ul class="auth-menu">
-                    <li><a href="/logout">sign out</a></li>
-                </ul>
             </nav>
+        </div>
+
+        <div class="meta">
+
         </div>
 
         <div class="toggle-menu">

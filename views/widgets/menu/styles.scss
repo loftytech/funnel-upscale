@@ -3,11 +3,11 @@
     flex-direction: column;
     width: 100%;
     position: relative;
-    padding: 20px 4%;
+    padding: 20px 20px;
     background-color: transparent;
 
     @media screen and (min-width: 880px) {
-        padding: 20px 8%;
+        padding: 20px 20px;
     }
 
 
@@ -18,9 +18,9 @@
         align-items: center;
         position: relative;
         width: 100%;
-        background-color: #fff;
+        background-color: #00B0500D;
         height: 70px;
-        border-radius: 35px;
+        border-radius: 20px;
         padding: 0px 20px;
 
         @media screen and (min-width: 880px) {
@@ -76,6 +76,7 @@
             width: 100%;
             height: 100vh;
             z-index: 9999;
+            background-color: #F9FAFB;
 
 
             .nav-logo {
@@ -111,10 +112,12 @@
 
             @media screen and (min-width: 880px) {
                 display: flex;
-                flex: 1;
+                align-items: center;
                 position: unset;
-                background-color: unset;
-                height: unset;
+                background-color: #F9FAFB;
+                border-radius: 20px;
+                height: 40px;
+                padding: 0px 20px;
                 width: unset;
             }
 
@@ -147,64 +150,13 @@
                 
 
                 ul {
+                    flex: 1;
+                    margin-bottom: 20px;
 
                     @media screen and (min-width: 880px) {
                         display: flex;
                         flex-direction: row;
                         justify-content: center;
-                    }
-
-                    :last-child {
-                        display: block;
-                        gap: 20px;
-
-                        @media screen and (min-width: 880px) {
-                            display: flex;
-                            
-                        }
-
-                        li {
-                            padding: 0px 20px;
-                            @media screen and (min-width: 880px) {
-                                padding: unset;
-                            }
-                            a {
-                                display: flex;
-                                justify-content: center;
-                                align-items: center;
-                                padding: 15px 20px;
-                                border: 1px solid var(--primary-color);
-                                color: var(--primary-color);
-                                border-radius: 4px;
-                                font-size: 12px;
-                                font-weight: 500;
-                                text-transform: uppercase;
-
-                                @media screen and (min-width: 880px) {
-                                    padding: 10px 20px;
-                                }
-                            }
-
-
-                            :last-child {
-                                margin-top: 15px;
-                                @media screen and (min-width: 880px) {
-                                    margin-top: 0px;
-                                }
-                                a {
-                                    background-color: var(--primary-color);
-                                    color: #fff;
-                                }
-                            }
-                        }
-                    }
-                }
-
-                ul.menu-links {
-                    flex: 1;
-                    margin-bottom: 20px;
-
-                    @media screen and (min-width: 880px) {
                         margin-bottom: 0px;
                     }
                     
@@ -216,19 +168,24 @@
                         }
                         a {
                             display: block;
-                            font-size: 13px;
-                            color: #222;
-                            font-weight: 600;
+                            font-size: 14px;
+                            color: #111827;
+                            font-weight: 400;
                             padding: 15px 0px;
-                            text-transform: uppercase;
                             border-bottom: 0px solid #e1aead66;
 
                             @media screen and (min-width: 880px) {
                                 display: flex;
                                 flex-direction: row;
                                 justify-content: center;
-                                padding: 15px 20px;
+                                padding: 6px 20px;
+                                border-radius: 15px;
                             }
+                        }
+
+                        a.active {
+                            background-color: var(--primary-color);
+                            color: #fff;
                         }
                     }
                 }

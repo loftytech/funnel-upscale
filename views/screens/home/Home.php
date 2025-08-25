@@ -1,49 +1,78 @@
 {{style: screens/home/styles.scss}}
 
 <div class="home-page">
-    <!-- Hero Section -->
-    <div class="hero-wrapper">
-        <div class="hero-content">
-            <div class="text-content">
-                <h2>Logspalaz: <br> Your One-stop Digital Shop!</h2>
-                <p>Logspalaz is a reliable platform for buying and selling digital products. Explore our marketplace for accounts, software, and promotional codes for popular social networks and services. Additionally, our platform offers mailing, promotion, and invitation services, allowing you to receive or provide support for your digital needs.</p>
-
-                <div class="actions">
-                    <a href="/signup">
-                        <span>Get Started</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
+    
+    <div class="stand-out-wrapper">
+        <div class="stand-out-content">
+            <div class="meta">
+                <span>Why Choose Us</span>
             </div>
 
-            <div class="img-content">
-                <img src="/assets/img/hero-img.jpeg" alt="">
-            </div>
+            <h2>What Makes us Stand Out</h2>
+            <h5>At Logspalaz, we're not just another digital marketplace. We're built for trust, speed, and transparency.</h5>
+
+            <ul>
+                <li>
+                    <img src="/assets/img/verified-listings.png" alt="">
+                    <b>Verified Listings</b>
+                    <p>Every product is manually reviewed and approved. No fakes, no scams—only authentic, quality listings.</p>
+                </li>
+                <li>
+                    <img src="/assets/img/secure-payments.png" alt="">
+                    <b>Secure Payments</b>
+                    <p>Your money is safe. Our system ensures sellers get paid only when you're satisfied with your purchase.</p>
+                </li>
+                <li>
+                    <img src="/assets/img/instant-delivery.png" alt="">
+                    <b>Instant Delivery</b>
+                    <p>No more waiting around. Most purchases are delivered automatically within seconds after payment.</p>
+                </li>
+            </ul>
         </div>
     </div>
+    
 
 
     <!-- How It Works Section -->
     <div class="features-wrapper">
         <div class="features-content">
-            <h2>Discover How It Works</h2>
-            <!-- <h5>Learn How We Turn Your Ideas into Stunning Creations</h5> -->
+            <div class="meta">
+                <span>Steps</span>
+            </div>
+
+            <h2>How It Works</h2>
+            <h5>Logspalaz makes buying or selling digital products simple, secure, and seamless with just three easy steps.</h5>
 
             <ul>
                 <li>
-                    <h3>Step 1</h3>
-                    <h4>Register to create a profile</h4>
-                    <!-- <p>Upload your photos effortlessly from your smartphone, tablet, or computer in just seconds.</p> -->
+                    <div class="img-wrapper">
+                        <img src="/assets/img/step-1.png" alt="">
+                    </div>
+                    <div class="text-content">
+                        <span>Step 1</span>
+                        <h3>Sign Up or Browse</h3>
+                        <p>Explore our marketplace with or without an account. Ready to sell? Create a profile and list your digital products in minutes.</p>
+                    </div>
                 </li>
                 <li>
-                    <h3>Step 2</h3>
-                    <h4>Browse through social media account categories</h4>
-                    <!-- <p>Easily import your favorite images directly from Instagram with a simple click.</p> -->
+                    <div class="img-wrapper">
+                        <img src="/assets/img/step-2.png" alt="">
+                    </div>
+                    <div class="text-content">
+                        <span>Step 2</span>
+                        <h3>Buy Safely</h3>
+                        <p>Every transaction is protected , and most purchases are delivered instantly. No scams. No stress.</p>
+                    </div>
                 </li>
                 <li>
-                    <h3>Step 3</h3>
-                    <h4>Get access to preferred account</h4>
-                    <!-- <p>Access and send your photos conveniently from any device, ensuring a smooth and efficient process from start to finish.</p> -->
+                    <div class="img-wrapper">
+                        <!-- <img src="/assets/img/sfsdfsd" alt=""> -->
+                    </div>
+                    <div class="text-content">
+                        <span>Step 3</span>
+                        <h3>Get Support Anytime</h3>
+                        <p>Need help? Our support team is available 24/7. You can also promote your listings or re-sell with ease.</p>
+                    </div>
                 </li>
             </ul>
         </div>
@@ -51,18 +80,30 @@
 
     <div id="accounts" class="product-wrapper">
         <div class="product-content">
-            <div class="header">
-                <h2>FACEBOOK</h2>
+            <div class="header">    
+                <div class="meta">
+                    <span>Buy Digital Products</span>
+                </div>
 
-                <a href="#">view all</a>
+                <h2>Product Categories</h2>
+                <h5>Discover a wide range of high-quality digital products</h5>
+
             </div>
 
-            <ul>
+            <ul class="no-scrollbar ">
                 <?php foreach ($data->facebook as $facebook) { ?>
                     <li>
-                        <img src="/assets/img/facebook-img.png" alt="">
+                        <div class="head">
+                            <img src="/assets/img/facebook-img.png" alt="">
+                            <a href="/accounts/<?php echo $facebook->id; ?>">
+                                <span>View</span>
+                                <img src="/assets/svg/arrow-right-icon.svg" alt="">
+                            </a>
+                        </div>
+
+                        <p><?php echo $facebook->category; ?></p>
+
                         <div class="info">
-                            <h3><?php echo $facebook->category; ?></h3>
                             <div class="stock">
                                 <span>In Stock:</span>
                                 <b><?php echo $facebook->stock; ?> qty.</b>
@@ -73,21 +114,12 @@
                             </div>
                         </div>
 
-                        <a href="/accounts/<?php echo $facebook->id; ?>">View Accounts</a>
+                        <div class="checkout">
+                            <a href="/accounts/<?php echo $facebook->id; ?>">View Accounts</a>
+                        </div>
                     </li>
                 <?php } ?>
             </ul>
-        </div>
-    </div>
-
-
-    <div class="product-wrapper">
-        <div class="product-content">
-            <div class="header">
-                <h2>TWITTER</h2>
-
-                <a href="#">view all</a>
-            </div>
 
             <ul>
                 <?php foreach ($data->twitter as $twitter) { ?>
@@ -109,17 +141,6 @@
                     </li>
                 <?php } ?>
             </ul>
-        </div>
-    </div>
-
-
-    <div class="product-wrapper">
-        <div class="product-content">
-            <div class="header">
-                <h2>INSTAGRAM</h2>
-
-                <a href="#">view all</a>
-            </div>
 
             <ul>
                 <?php foreach ($data->instagram as $instagram) { ?>
@@ -140,53 +161,8 @@
                         <a href="#">View Accounts</a>
                     </li>
                 <?php } ?>
-            </ul>
         </div>
     </div>
-
-
-    <div class="product-wrapper">
-        <div class="product-content">
-            <div class="header">
-                <h2>GOOGLE VOICE</h2>
-
-                <a href="#">view all</a>
-            </div>
-
-            <ul>
-                <?php for ($i=0; $i < 6; $i++) { ?>
-                    <li>
-                        <img src="/assets/img/google-voice-img.png" alt="">
-                        <div class="info">
-                            <h3>GOOGLE VOICE | </h3>
-                            <div class="stock">
-                                <span>In Stock:</span>
-                                <b>34 qty.</b>
-                            </div>
-                            <div class="quantity">
-                                <span> Per Quantity:</span>
-                                <b>₦7,500.00 </b>
-                            </div>
-                        </div>
-
-                        <a href="#">View Accounts</a>
-                    </li>
-                <?php } ?>
-            </ul>
-        </div>
-    </div>
-
-
-    <!-- Solution Section -->
-    <div class="solution-wrapper">
-        <div class="solution-content">
-            <h2>Share Your Creative Voice With Us</h2>
-            <h6>Join our community of creators and showcase your talent to a global audience</h6>
-
-            <a href="/signup">CREATE AN ACCOUNT </a>
-        </div>
-    </div>
-
 </div>
 
 <a class="contact-icon" href="#" target="_blank">
