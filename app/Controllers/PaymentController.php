@@ -5,8 +5,23 @@ use App\Controllers\Controller;
 use App\Framework\Utilities\Request;
 use App\Framework\Utilities\Response;
 use App\Models\Payment;
+use App\Models\UserModel;
 
 class PaymentController extends Controller {
+	
+	public static function paymentsView(Request $request) {
+		$User = new UserModel();
+		$user = $User->where('id', $request->extras->user_id)->first();
+		$Payment = new Payment();
+
+		$payments = $Payment->where('user_id', $user->id)->get();
+
+		self::useTemplate("screens/dashboard/payments/Payments", "dashboard/dashboard", [
+			"user"=>$user,
+			"path" => $request->path,
+			"payments"=>$payments,
+		]);
+	}
 
 	public function initPayment(Request $request) {
 		$user_id = $request->extras->user_id;

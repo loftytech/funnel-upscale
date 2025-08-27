@@ -4,6 +4,7 @@
     width: 100%;
     position: relative;
     padding: 20px 20px;
+    z-index: 9;
     background-color: transparent;
 
     @media screen and (min-width: 880px) {
@@ -220,6 +221,11 @@
                 display: flex;
                 align-items: center;
                 gap: 10px;
+                position: relative;
+
+                img {
+                    cursor: pointer;
+                }
 
                 span {
                     display: flex;
@@ -231,6 +237,34 @@
                     background-color: #00B05033;
                     color: #111827;
                     text-transform: uppercase;
+                    cursor: pointer;
+                }
+
+                .sub-menu {
+                    display: none;
+                    flex-direction: column;
+                    position: absolute;
+                    padding: 10px 10px;
+                    width: 320px;
+                    background-color: #F9FAFB;
+                    border-radius: 20px;
+                    right: 0px;
+                    top: 40px;
+                    box-shadow: 0px 0px 20px -5px #ccc;
+
+                    a {
+                        padding: 15px 15px;
+                        border-radius: 15px;
+                        font-size: 14px;
+
+                        :first-child {
+                            background-color: #E8F5E9;
+                        }
+
+                        :last-child {
+                            color: #EF4444;
+                        }
+                    }
                 }
             }
         }
