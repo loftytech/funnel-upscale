@@ -76,14 +76,16 @@
 
 	<?php } elseif (isset($_GET['edit']) == "post") {
 			if (isset($_POST['update'])) {
-				$CouponVendor->where('id', $_GET['post_id'])->update([
+				$Category->where('id', $_GET['post_id'])->update([
 					"title" => $_POST['title'],
 					"slug"=> "",
 					"type"=> $_POST['type'],
+					"count" => 0
 				]);
 
-				$message = "<div class='msg-wrapper'><span class='msg-success'>Category updated successfully!</span></div>";
+				$message = "<div class='msg-wrapper'><span class='msg-success'>Updated successfully!</span></div>";
 			}
+
 			if (isset($_POST['delete'])) {
 				$coupon_vendor = $CouponVendor->where('id', $_GET['post_id'])->first();
 				if ($coupon_vendor?->profile_img != "") {					
@@ -99,7 +101,7 @@
 			}
 
 
-			$coupon_vendor = $Category->where('id', $_GET['post_id'])->first();
+			$category = $Category->where('id', $_GET['post_id'])->first();
 
 		?>
 		<div class="post-form">
@@ -108,7 +110,7 @@
 			<form method="POST" action="category.php?edit=post&post_id=<?php echo $_GET['post_id']; ?>&from_coupon=true" enctype="multipart/form-data" id="post-form">
 				<p class="post-title">
 					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Title</b>
-					<input type="text" name="title" placeholder="Enter category name" value="">
+					<input type="text" name="title" placeholder="Enter category name" value="<?php echo $category->title; ?>">
 				</p>
 
 				</p>

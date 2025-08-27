@@ -11,6 +11,20 @@ use App\Models\UserModel;
 
 class OrderController extends Controller {
 
+	public static function ordersView(Request $request) {
+		$User = new UserModel();
+		$user = $User->where('id', $request->extras->user_id)->first();
+		$Order = new Order();
+
+		$orders = $Order->where('user_id', $user->id)->get();
+
+		self::useTemplate("screens/dashboard/orders/Orders", "dashboard/dashboard", [
+			"user"=>$user,
+			"path" => $request->path,
+			"orders"=>$orders,
+		]);
+	}
+
 	public function initOrder(Request $request) {
 		$user_id = $request->extras->user_id;
 		$req_data = $request->body;

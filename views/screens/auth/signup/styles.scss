@@ -6,7 +6,6 @@
     width: 100%;
     min-height: 100vh;
     padding: 20px 20px;
-    background-color: #f7f7f7;
     position: relative;
 }
 
@@ -20,8 +19,6 @@
     z-index: 3;
     align-items: center;
     padding: 20px 20px 20px 20px;
-    background: rgb(5,21,35);
-    background: #fff;
     width: 100%;
     max-width: 480px;
     border-radius: 8px;
@@ -37,11 +34,20 @@
 
         h2 {
             display: block;
-            color: #222;
-            font-size: 18px;
+            text-align: center;
+            color: #111827;
+            font-size: 20px;
             font-weight: 600;
-            text-align: left;
             margin-bottom: 5px;
+        }
+
+        h6 {
+            display: block;
+            color: #111827;
+            font-size: 13px;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 15px;
         }
     
         .meta {
@@ -68,11 +74,10 @@
                 width: 100%;
                 height: 45px;
                 padding: 4px 10px;
-                background-color: transparent;
+                background-color: #fff;
                 color: #222;
-                border-radius: 4px;
-                border: none;
-                border: 0.3px solid #5d5b5b;
+                border-radius: 13px;
+                border: 1px solid #1118271A;
             }
         }
     
@@ -95,9 +100,9 @@
             width: 100%;
             border: none;
             border-radius: 8px;
-            padding: 18px 0px;
-            font-size: 15px;
-            font-weight: 600;
+            padding: 12px 0px;
+            font-size: 14px;
+            font-weight: 500;
             color: #fff;
             max-width: 480px;
             cursor: pointer;
@@ -138,16 +143,18 @@
 
     .meta {
         display: flex;
+        justify-content: center;
         gap: 4px;
+        margin-top: 20px;
 
         span {
-            color: rgb(152, 162, 179);
+            color: #1E1E1E;
             font-size: 13px;
             font-weight: 400;
 
             :last-child {
                 font-weight: 500;
-                color: var(--primary-color);
+                color: #1E1E1E;
             }
         }
     }

@@ -20,7 +20,7 @@ class HomeController extends Controller {
 		$quora = $Account->where('type', 'quora')->get();
 
 		self::createView("screens/home/Home", [
-			"home" => "true",
+			"is_home" => "true",
 			"facebook" => $facebook,
 			"instagram" => $instagram,
 			"twitter" => $twitter,

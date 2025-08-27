@@ -24,7 +24,8 @@ class ProfileController extends Controller {
 		$Order = new Order();
 		$Payment = new Payment();
 
-		$orders = $Order->where('user_id', $user->id)->get();
+		$orders = $Order->where('user_id', $user->id)->limit(20)->get();
+		$payments = $Payment->where('user_id', $user->id)->limit(20)->get();
 		$total_payments = $Payment->where('user_id', $user->id)->count();
 		$pending_payments = $Payment->where('user_id', $user->id)->and('status', 'pending')->count();
 
@@ -32,6 +33,7 @@ class ProfileController extends Controller {
 			"user"=>$user,
 			"path" => $request->path,
 			"orders"=>$orders,
+			"payments" => $payments,
 			"total_payments"=> $total_payments,
 			"pending_payments"=> $pending_payments,
 		]);

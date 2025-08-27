@@ -8,6 +8,7 @@ use App\Controllers\GamesController;
 use App\Controllers\HomeController;
 use App\Controllers\MarketPlaceController;
 use App\Controllers\OrderController;
+use App\Controllers\PaymentController;
 use App\Controllers\ProfileController;
 use App\Controllers\SharesController;
 use App\Controllers\SkillsController;
@@ -52,43 +53,6 @@ Route::get('/post/:postId', ['App\Middlewares\RateLimiter', 'log'], function($re
 
 Route::post('/sponsored/:permalink', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'],['App\Controllers\PostController', 'shareSponsored']);
 
-Route::get('/coupon-vendors', ['App\Middlewares\RateLimiter', 'log'], function($request) {
-	CouponController::couponVendorsView($request);
-});
-
-Route::get('/foreign-coupon-vendors', ['App\Middlewares\RateLimiter', 'log'], function($request) {
-	// CouponController::couponVendorsView($request);
-});
-
-Route::get('/top-earners', ['App\Middlewares\RateLimiter', 'log'], function($request) {
-	ProfileController::earnersView($request);
-});
-Route::get('/top-earners-alt-k', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	ProfileController::earnersViewAlt($request);
-});
-
-Route::get('/referral-contest', ['App\Middlewares\RateLimiter', 'log'], function($request) {
-	// ProfileController::referralContest($request);
-});
-
-Route::get('/team-leaderboard', ['App\Middlewares\RateLimiter', 'log'], function($request) {
-	// TeamsController::teamLeaderboardView($request);
-});
-
-Route::get('/coupon', ['App\Middlewares\RateLimiter', 'log'], function($request) {
-	CouponController::couponView($request);
-});
-
-Route::post('/coupon', ['App\Middlewares\RateLimiter', 'log'], function($request) {
-	CouponController::couponView($request);
-});
-
-Route::get('/vendor/coupon/export', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	CouponController::exportVendorCoupon($request);
-});
-Route::get('/vendor/coupon-batch/export', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	CouponController::exportCouponBatch($request);
-});
 
 
 // Forgot Password
@@ -110,8 +74,11 @@ Route::post('/password/reset', ['App\Middlewares\RateLimiter', 'log'], function(
 Route::get('/dashboard', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
 	ProfileController::dashboardView($request);
 });
-Route::get('/dashboard/tiktok-pay', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
-	ProfileController::tikTokPayView($request);
+Route::get('/dashboard/orders', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
+	OrderController::ordersView($request);
+});
+Route::get('/dashboard/payments', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
+	PaymentController::paymentsView($request);
 });
 Route::get('/dashboard/profile', ['App\Middlewares\RateLimiter', 'log'], ['App\Middlewares\Authentication', 'checkWeb'], function($request) {
 	ProfileController::profileView($request);

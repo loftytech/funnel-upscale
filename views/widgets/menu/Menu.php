@@ -16,16 +16,27 @@
                 </a>
 
                 <ul class="menu-links">
-                    <li class="fund-wallet-btn"><a href="#">Fund Wallet</a></li>
-                    <li><a href="#">Profile</a></li>
+                    <li><a class="<?php if ($data->path == "/dashboard") { echo "active"; } ?>" href="/dashboard">home</a></li>
                     <li><a href="/#accounts">Accounts</a></li>
-                    <li><a href="#">Orders</a></li>
-                    <li><a href="#">Payments</a></li>
-                </ul>
-                <ul class="auth-menu">
-                    <li><a href="/logout">sign out</a></li>
+                    <li><a class="<?php if ($data->path == "/dashboard/orders") { echo "active"; } ?>" href="/dashboard/orders">Orders</a></li>
+                    <li><a class="<?php if ($data->path == "/dashboard/payments") { echo "active"; } ?>" href="/dashboard/payments">Payments</a></li>
                 </ul>
             </nav>
+        </div>
+
+        <div class="meta">
+            <img src="/assets/svg/search-icon.svg" alt="">
+            <img src="/assets/svg/bell-icon.svg" alt="">
+
+            <div class="profile">
+                <span class="open-sub-menu">A</span>
+                <img class="open-sub-menu" src="/assets/svg/down-icon.svg" alt="">
+
+                <div class="sub-menu sumbmenu-wrapper">
+                    <a class="open-change-password" href="#">Change Password</a>
+                    <a href="/logout">Log out</a>
+                </div>
+            </div>
         </div>
 
         <div class="toggle-menu">
@@ -35,6 +46,7 @@
 </header>
 
 <script>
+{
     let toggleMenu = document.querySelector(".toggle-menu")
     let menuBox = document.querySelector(".site-nav")
     const menuItems = document.querySelectorAll(".menu-links li")
@@ -65,5 +77,26 @@
             }
         })
     })
+
+
+    const submenu_btns = document.querySelectorAll(".open-sub-menu")
+    const submenu = document.querySelector(".sumbmenu-wrapper")
+    let is_open_submenu = false
+
+    submenu_btns.forEach(item => {
+        item.addEventListener("click", e => {
+            e.preventDefault()
+
+            if (!is_open_submenu) {
+                submenu.style.display = "flex"
+                is_open_submenu = true
+            } else {
+                submenu.style.display = "none"
+                is_open_submenu = false
+            }
+        })
+    })
+
+}
 
 </script>

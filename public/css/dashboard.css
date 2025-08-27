@@ -17,7 +17,7 @@ html {
 	box-sizing: inherit;
 }
 :root {
-	--primary-color: #d61a19;
+	--primary-color: #00B050;
 	--active-menu-bg-color: rgb(225, 225, 225);
 	--dark-bg-color: #e3e3e3;
 	--bg-color: #f7f7f7;
@@ -40,7 +40,7 @@ html {
 	--dark-alt-bg-color: #171514;
 	--text-color: #fff;
 	--light-text-color: #F8F9FA;
-	--primary-color: #d61a19;
+	--primary-color: #00B050;
 	--border-color: #fff;
 	--menu-bg-color: rgba(23, 21, 20, 1);
 	/* --overlay-bg-color: rgba(255, 255, 255, 0.467); */
@@ -55,10 +55,10 @@ h1, h2, h3 {
 }
 
 a {
-	color: #d61a19;
+	color: #00B050;
 }
 body {
-	background: #eaeaea;
+	background: #F9FAFB;
 	max-width: 100vw;
 }
 img {

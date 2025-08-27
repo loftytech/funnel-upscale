@@ -12,15 +12,6 @@ use App\Models\UserModel;
 use App\Services\EarningService;
 
 class SettingsController extends Controller {
-	public static function getView(Request $request) {
-		$user = new UserController($request->extras->user_id);
-		$ebook = new EbookModel();
-
-		$user_ebook_list = $ebook->where('author', $request->extras->user_id)->order()->get();
-		$ebook_list = $ebook->where('author', '<>', $request->extras->user_id)->and('status', 'active')->limit(10)->order()->get();
-
-		View::rawView("settings/Settings", ["message"=> "", "user"=>$user, "user_ebooks"=>$user_ebook_list, 'ebooks'=>$ebook_list]);
-	}
 
 	public static function updatePassword (Request $request) {
 		$user_id = $request->extras->user_id;

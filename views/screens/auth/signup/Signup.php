@@ -8,38 +8,31 @@
 
 
             <div class="step-1">
-                <h2>Profile information</h2>
-                <a class="meta" href="/signin">
-                    <span>Already have an account? </span>
-                    <span>sign in</span>
-                </a>
-                <ul class="progress">
-                    <li></li>
-                    <span></span>
-                    <li></li>
-                </ul>
+                <h2>Create Your Logspalaz Account</h2>
+                <h6>Join Logspalaz to access verified listings, fast delivery, and secure payments all in one powerful marketplace.</h6>
+
                 <div class="input-sec">
                     <label for="#">First name</label>
-                    <input name="first_name" type="text" placeholder="Enter first name" />
+                    <input name="first_name" type="text" />
                 </div>
                 <div class="input-sec">
                     <label for="#">Last name</label>
-                    <input name="last_name" type="text" placeholder="Enter last name" />
+                    <input name="last_name" type="text" />
                 </div>
 
                 <div class="input-sec">
                     <label for="#">Username</label>
-                    <input name="username" type="text" placeholder="Enter your Username" />
+                    <input name="username" type="text" />
                 </div>
 
                 <div class="input-sec">
                     <label for="#">Email address</label>
-                    <input name="user_email" type="text" placeholder="Enter email address" />
+                    <input name="user_email" type="text" />
                 </div>
 
                 <div class="input-sec">
                     <label for="#">Phone number</label>
-                    <input name="user_phone" type="text" placeholder="Phone number" />
+                    <input name="user_phone" type="text" />
                 </div>
                 <ul class="progress">
                     <li></li>
@@ -49,11 +42,11 @@
 
                 <div class="input-sec">
                     <label for="#">Password</label>
-                    <input name="user_password" type="text" placeholder="Password" />
+                    <input name="user_password" type="text" />
                 </div>
                 <div class="input-sec">
                     <label for="#">Confirm password</label>
-                    <input name="confirm_password" type="text" placeholder="Confirm password" />
+                    <input name="confirm_password" type="text" />
                 </div>
 
                 <?php if (isset($_GET['id'])) { ?>
@@ -71,8 +64,13 @@
                 </div>
 
                 <div class="actions">
-                    <button class="signup-btn">Sign up</button>
+                    <button class="signup-btn">Get Started</button>
                 </div>
+
+                <a class="meta" href="/signin">
+                    <span>Already have an account? </span>
+                    <span>sign in</span>
+                </a>
             </div>
         </form>
     </div>
@@ -110,23 +108,4 @@
             Message.error(err.message ?? "An error occurred")
         }
     });
-</script>
-
-<script>
-    const continue_btn = document.querySelector(".step-1 button")
-    const back_btn = document.querySelector(".step-2 .show-step-1")
-    const step1_container = document.querySelector(".step-1")
-    const step2_container = document.querySelector(".step-2")
-
-    continue_btn.addEventListener('click', (e) => {
-        e.preventDefault()
-        step1_container.style.display = "none"
-        step2_container.style.display = "block"
-    })
-
-    back_btn.addEventListener('click', (e) => {
-        e.preventDefault()
-        step1_container.style.display = "block"
-        step2_container.style.display = "none"
-    })
 </script>
