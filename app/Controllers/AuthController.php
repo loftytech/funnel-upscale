@@ -160,6 +160,7 @@ class AuthController extends Controller {
 				'verified_phone'=>'no',
 				'country'=>$country,
 				'tracked_country'=>'',
+				'is_locked' => '0',
 				'balance' => 0
 			];
 

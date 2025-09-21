@@ -42,11 +42,11 @@
 
                 <div class="input-sec">
                     <label for="#">Password</label>
-                    <input name="user_password" type="text" />
+                    <input name="user_password" type="password" />
                 </div>
                 <div class="input-sec">
                     <label for="#">Confirm password</label>
-                    <input name="confirm_password" type="text" />
+                    <input name="confirm_password" type="password" />
                 </div>
 
                 <?php if (isset($_GET['id'])) { ?>
