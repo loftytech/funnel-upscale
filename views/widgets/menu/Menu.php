@@ -16,7 +16,8 @@
                 </a>
 
                 <ul class="menu-links">
-                    <li><a class="<?php if ($data->path == "/dashboard") { echo "active"; } ?>" href="/dashboard">home</a></li>
+                <li><a class="<?php if ($data->path == "/") { echo "active"; } ?>" href="/">Home</a></li>
+                <li><a class="<?php if ($data->path == "/dashboard") { echo "active"; } ?>" href="/dashboard">Dashboard</a></li>
                     <li><a href="/#accounts">Accounts</a></li>
                     <li><a class="<?php if ($data->path == "/dashboard/orders") { echo "active"; } ?>" href="/dashboard/orders">Orders</a></li>
                     <li><a class="<?php if ($data->path == "/dashboard/payments") { echo "active"; } ?>" href="/dashboard/payments">Payments</a></li>
