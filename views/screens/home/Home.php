@@ -121,12 +121,21 @@
                 <?php } ?>
             </ul>
 
-            <ul>
+
+            <ul class="no-scrollbar ">
                 <?php foreach ($data->twitter as $twitter) { ?>
                     <li>
-                        <img src="/assets/img/twitter-img.png" alt="">
+                        <div class="head">
+                            <img src="/assets/img/twitter-img.png" alt="">
+                            <a href="/accounts/<?php echo $twitter->id; ?>">
+                                <span>View</span>
+                                <img src="/assets/svg/arrow-right-icon.svg" alt="">
+                            </a>
+                        </div>
+
+                        <p><?php echo $twitter->category; ?></p>
+
                         <div class="info">
-                            <h3><?php echo $twitter->category; ?></h3>
                             <div class="stock">
                                 <span>In Stock:</span>
                                 <b><?php echo $twitter->stock; ?> qty.</b>
@@ -137,17 +146,28 @@
                             </div>
                         </div>
 
-                        <a href="/accounts/<?php echo $twitter->id; ?>">View Accounts</a>
+                        <div class="checkout">
+                            <a href="/accounts/<?php echo $twitter->id; ?>">View Accounts</a>
+                        </div>
                     </li>
                 <?php } ?>
             </ul>
 
-            <ul>
+
+            <ul class="no-scrollbar ">
                 <?php foreach ($data->instagram as $instagram) { ?>
                     <li>
-                        <img src="/assets/img/instagram-img.png" alt="">
+                        <div class="head">
+                            <img src="/assets/img/instagram-img.png" alt="">
+                            <a href="/accounts/<?php echo $instagram->id; ?>">
+                                <span>View</span>
+                                <img src="/assets/svg/arrow-right-icon.svg" alt="">
+                            </a>
+                        </div>
+
+                        <p><?php echo $instagram->category; ?></p>
+
                         <div class="info">
-                            <h3><?php echo $instagram->category; ?></h3>
                             <div class="stock">
                                 <span>In Stock:</span>
                                 <b><?php echo $instagram->stock; ?> qty.</b>
@@ -158,9 +178,13 @@
                             </div>
                         </div>
 
-                        <a href="#">View Accounts</a>
+                        <div class="checkout">
+                            <a href="/accounts/<?php echo $instagram->id; ?>">View Accounts</a>
+                        </div>
                     </li>
                 <?php } ?>
+            </ul>
+
         </div>
     </div>
 </div>
