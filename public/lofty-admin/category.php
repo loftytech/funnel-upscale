@@ -118,11 +118,22 @@
 					<b style="color: #5d5b5b; font-size: 13px; margin-bottom: 6px;">Select the type of category</b>
 					<select name="type" id="">
 						<option value="facebook">Facebook</option>
+						<option value="facebook-pure-random-country ">PURE random country FACEBOOK ( 30 -1k friend ) N6200</option>
+						<option value="facebook-usa-200k+">USA 🇺🇸 FACEBOOK | 200+ friends | Marketplace|  Have amazing features N4500</option>
+						<option value="facebook-usa">USA 🇺🇸 FACEBOOK </option>
+						<option value="facebook-5-50-friends-old">5-50 friends | Old | Marketplace and other features N5500</option>
+						<option value="facebook-poland-0-50-friends">Poland 🇵🇱 FB | 0-50 friends | Have amazing features N6000</option>
+						<option value="facebook-germany-0-50friends">Germany 🇩🇪 FB | 0-50 friends | Have amazing features N6000</option>
+						<option value="facebook-UK-0-50-friends">UK 🇬🇧 FB | 0-50 friends | Have amazing features N6000</option>
+						<option value="facebook-australia-0-50-friends">Australia 🇦🇺 FB | 0-50 friends | Have amazing features N6000</option>
+						<option value="faebook-canada-0-50-friends">Canada  🇨🇦 FB | 0-50 friends | Have amazing features N6000</option>
+						<option value="facebook-dating-usa-male-y-2009-2024-l-new-york"> 🇺🇸 USA MALE FACEB00K DATING (sharp friends)( YEAR 2009-2024 ) (LOCATION NEW YORK) N20500</option>
+						<option value="facebook-dating-usa-female-y-2009-2024-l-new-york"> 🇺🇸 USA FEMALE FACEB00K DATING (sharp friends)( YEAR 2009-2024 ) (LOCATION NEW YORK) N20500</option>
 						<option value="instagram">Instagram</option>
 						<option value="tiktok">Tiktok</option>
 						<option value="twitter">Twitter</option>
 						<option value="reddit">Reddit</option>
-						<option value="twitter">Snapchat</option>
+						<option value="snapchat">Snapchat</option>
 						<option value="linkedin">LinkedIn</option>
 						<option value="gmail">Gmail</option>
 						<option value="quora">Quora</option>

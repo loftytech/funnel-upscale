@@ -388,3 +388,22 @@
         transform: rotateY(360deg);
     }
 }
+
+.section-wrapper {
+    margin-top: 20px;
+    .title {
+        display: flex;
+        width: 100%;
+
+        span {
+            flex: 1;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background-color: #00B05033;
+            border: 1px solid #00B050;
+            color: #00B050;
+            font-size: 16px;
+            font-weight: 500;
+        }
+    }
+}

@@ -90,101 +90,44 @@
 
             </div>
 
-            <ul class="no-scrollbar ">
-                <?php foreach ($data->facebook as $facebook) { ?>
-                    <li>
-                        <div class="head">
-                            <img src="/assets/img/facebook-img.png" alt="">
-                            <a href="/accounts/<?php echo $facebook->id; ?>">
-                                <span>View</span>
-                                <img src="/assets/svg/arrow-right-icon.svg" alt="">
-                            </a>
-                        </div>
+            <?php foreach ($data->products as $product) { ?>
+                <div class="section-wrapper">
+                    <div class="title">
+                        <span><?php echo $product["title"]; ?></span>
+                    </div>
 
-                        <p><?php echo $facebook->category; ?></p>
+                    <ul class="no-scrollbar ">
+                        <?php foreach ($product["items"] as $item) { ?>
+                            <li>
+                                <div class="head">
+                                    <img src="/assets/img/<?php echo $product["img"]; ?>" alt="">
+                                    <a href="/accounts/<?php echo $item->id; ?>">
+                                        <span>View</span>
+                                        <img src="/assets/svg/arrow-right-icon.svg" alt="">
+                                    </a>
+                                </div>
 
-                        <div class="info">
-                            <div class="stock">
-                                <span>In Stock:</span>
-                                <b><?php echo $facebook->stock; ?> qty.</b>
-                            </div>
-                            <div class="quantity">
-                                <span> Per Quantity:</span>
-                                <b>₦<?php echo $facebook->price; ?></b>
-                            </div>
-                        </div>
+                                <p><?php echo $item->category; ?></p>
 
-                        <div class="checkout">
-                            <a href="/accounts/<?php echo $facebook->id; ?>">View Accounts</a>
-                        </div>
-                    </li>
-                <?php } ?>
-            </ul>
+                                <div class="info">
+                                    <div class="stock">
+                                        <span>In Stock:</span>
+                                        <b><?php echo $item->stock; ?> qty.</b>
+                                    </div>
+                                    <div class="quantity">
+                                        <span> Per Quantity:</span>
+                                        <b>₦<?php echo $item->price; ?></b>
+                                    </div>
+                                </div>
 
-
-            <ul class="no-scrollbar ">
-                <?php foreach ($data->twitter as $twitter) { ?>
-                    <li>
-                        <div class="head">
-                            <img src="/assets/img/twitter-img.png" alt="">
-                            <a href="/accounts/<?php echo $twitter->id; ?>">
-                                <span>View</span>
-                                <img src="/assets/svg/arrow-right-icon.svg" alt="">
-                            </a>
-                        </div>
-
-                        <p><?php echo $twitter->category; ?></p>
-
-                        <div class="info">
-                            <div class="stock">
-                                <span>In Stock:</span>
-                                <b><?php echo $twitter->stock; ?> qty.</b>
-                            </div>
-                            <div class="quantity">
-                                <span> Per Quantity:</span>
-                                <b>₦<?php echo $twitter->price; ?></b>
-                            </div>
-                        </div>
-
-                        <div class="checkout">
-                            <a href="/accounts/<?php echo $twitter->id; ?>">View Accounts</a>
-                        </div>
-                    </li>
-                <?php } ?>
-            </ul>
-
-
-            <ul class="no-scrollbar ">
-                <?php foreach ($data->instagram as $instagram) { ?>
-                    <li>
-                        <div class="head">
-                            <img src="/assets/img/instagram-img.png" alt="">
-                            <a href="/accounts/<?php echo $instagram->id; ?>">
-                                <span>View</span>
-                                <img src="/assets/svg/arrow-right-icon.svg" alt="">
-                            </a>
-                        </div>
-
-                        <p><?php echo $instagram->category; ?></p>
-
-                        <div class="info">
-                            <div class="stock">
-                                <span>In Stock:</span>
-                                <b><?php echo $instagram->stock; ?> qty.</b>
-                            </div>
-                            <div class="quantity">
-                                <span> Per Quantity:</span>
-                                <b>₦<?php echo $instagram->price; ?></b>
-                            </div>
-                        </div>
-
-                        <div class="checkout">
-                            <a href="/accounts/<?php echo $instagram->id; ?>">View Accounts</a>
-                        </div>
-                    </li>
-                <?php } ?>
-            </ul>
-
+                                <div class="checkout">
+                                    <a href="/accounts/<?php echo $item->id; ?>">View Accounts</a>
+                                </div>
+                            </li>
+                        <?php } ?>
+                    </ul>
+                </div>
+            <?php } ?>
         </div>
     </div>
 </div>

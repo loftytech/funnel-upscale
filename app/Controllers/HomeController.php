@@ -19,17 +19,120 @@ class HomeController extends Controller {
 		$gmail = $Account->where('type', 'gmail')->get();
 		$quora = $Account->where('type', 'quora')->get();
 
+		$categories = [
+			[
+				"title" => "Facebook",
+				"slug" => "Zsdfsdfsdf",
+				"img" => "facebook",
+			],
+			[
+				"title" => "PURE random country FACEBOOK ( 30 -1k friend ) N6200",
+				"slug" => "facebook-pure-random-country ",
+				"img" => "facebook",
+			],
+			[
+				"title" => "USA 🇺🇸 FACEBOOK | 200+ friends | Marketplace|  Have amazing features N4500",
+				"slug" => "facebook-usa-200k+",
+				"img" => "facebook",
+			],
+			[
+				"title" => "USA 🇺🇸 FACEBOOK",
+				"slug" => "facebook-usa",
+				"img" => "facebook",
+			],
+			[
+				"title" => "5-50 friends | Old | Marketplace and other features N5500",
+				"slug" => "facebook-5-50-friends-old",
+				"img" => "facebook",
+			],
+			[
+				"title" => "Poland 🇵🇱 FB | 0-50 friends | Have amazing features N6000",
+				"slug" => "facebook-poland-0-50-friends",
+				"img" => "facebook",
+			],
+			[
+				"title" => "Germany 🇩🇪 FB | 0-50 friends | Have amazing features N6000",
+				"slug" => "facebook-germany-0-50friends",
+				"img" => "facebook",
+			],
+			[
+				"title" => "UK 🇬🇧 FB | 0-50 friends | Have amazing features N6000",
+				"slug" => "facebook-UK-0-50-friends",
+				"img" => "facebook",
+			],
+			[
+				"title" => "Australia 🇦🇺 FB | 0-50 friends | Have amazing features N6000",
+				"slug" => "facebook-australia-0-50-friends",
+				"img" => "facebook",
+			],
+			[
+				"title" => "Canada  🇨🇦 FB | 0-50 friends | Have amazing features N6000",
+				"slug" => "faebook-canada-0-50-friends",
+				"img" => "facebook",
+			],
+			[
+				"title" => "🇺🇸 USA MALE FACEB00K DATING (sharp friends)( YEAR 2009-2024 ) (LOCATION NEW YORK) N20500",
+				"slug" => "facebook-dating-usa-male-y-2009-2024-l-new-york",
+				"img" => "facebook",
+			],
+			[
+				"title" => "🇺🇸 USA FEMALE FACEB00K DATING (sharp friends)( YEAR 2009-2024 ) (LOCATION NEW YORK) N20500",
+				"slug" => "facebook-dating-usa-female-y-2009-2024-l-new-york",
+				"img" => "facebook",
+			],
+			[
+				"title" => "Instagram",
+				"slug" => "instagram",
+				"img" => "instagram-img.png",
+			],
+			[
+				"title" => "Tiktok",
+				"slug" => "tiktok",
+				"img" => "tiktok-img.png",
+			],
+			[
+				"title" => "Twitter",
+				"slug" => "twitter",
+				"img" => "twitter-img.png",
+			],
+			[
+				"title" => "Snapchat",
+				"slug" => "snapchat",
+				"img" => "snapchat-img.png",
+			],
+			[
+				"title" => "Reddit",
+				"slug" => "reddit",
+				"img" => "reddit-img.png",
+			],
+			[
+				"title" => "Linkedin",
+				"slug" => "linkedin",
+				"img" => "linkedin-img.png",
+			],
+			[
+				"title" => "Gmail",
+				"slug" => "gmail",
+				"img" => "gmail-img.png",
+			],
+			[
+				"title" => "Quora",
+				"slug" => "quora",
+				"img" => "quora-img.png",
+			],
+		];
+
+		$productList = [];
+
+		foreach ($categories as $key => $category) {
+			$items = $Account->where('type', $category["slug"])->get();
+			$category["items"] = $items;
+			array_push($productList, $category);
+		}
+
 		self::createView("screens/home/Home", [
 			"is_home" => "true",
-			"facebook" => $facebook,
-			"instagram" => $instagram,
-			"twitter" => $twitter,
-			"tiktok" => $tiktok,
-			"snapchat" => $snapchat,
-			"snapchat" => $snapchat,
-			"linkedin" => $linkedin,
-			"gmail" => $gmail,
-			"quora" => $quora
+			"products"=> $productList
 		]);
 	}
 
