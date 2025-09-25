@@ -22,7 +22,7 @@ class HomeController extends Controller {
 		$categories = [
 			[
 				"title" => "Facebook",
-				"slug" => "Zsdfsdfsdf",
+				"slug" => "facebook",
 				"img" => "facebook",
 			],
 			[
