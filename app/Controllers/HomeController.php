@@ -23,7 +23,7 @@ class HomeController extends Controller {
 			[
 				"title" => "Facebook",
 				"slug" => "facebook",
-				"img" => "facebook",
+				"img" => "facebook-img.png",
 			],
 			[
 				"title" => "PURE random country FACEBOOK ( 30 -1k friend ) N6200",
