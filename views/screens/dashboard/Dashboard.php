@@ -7,7 +7,7 @@
         <div class="main-wrapper">
             <div class="main-balance">
                 <div class="row">
-                    <h2>110000.00</h2>
+                    <h2>NGN<?php echo $data->user->balance; ?></h2>
                     <i class="fa-regular fa-eye"></i>
                 </div>
 
