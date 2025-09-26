@@ -63,7 +63,10 @@
                 </form>
 
                 <div class="confirm">
-                    <p>Your transaction is currently processing and your wallet would be funded after payment has been confirmed</p>
+                    <p>
+                        Your transaction is currently processing and your wallet would be funded after payment has been confirmed. Kindly send your payment receipt screenshot for confirmation: 
+                        <a class="receipt-link" href="https://t.me/logspalaz" target="_blank">https://t.me/logspalaz</a>
+                    </p>
                 </div>
             </div>
         </div>
@@ -305,4 +308,11 @@
             Message.error(err.message ?? "An error occurred")
         }
     });
+</script>
+
+<script>
+    const receiptLink = document.querySelector(".receipt-link")
+    receiptLink.addEventListener("click", (e) => {
+        window.open(receiptLink.href, "_blank");
+    })
 </script>
