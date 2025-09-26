@@ -64,7 +64,14 @@
 
                 <div class="confirm">
                     <p>
-                        Your transaction is currently processing and your wallet would be funded after payment has been confirmed. Kindly send your payment receipt screenshot for confirmation: 
+                        Your transaction is currently processing and your wallet would be funded after payment has been confirmed. 
+                        <br>
+                        <br> <b style="font-weight: 600;">Make payment to this account details</b>
+                        <br> Account name: Activities Resources Hub
+                        <br> Account number: 3000756025
+                        <br> Bank Name: kuda.
+                        <br>
+                        <br>Kindly send your payment receipt screenshot for confirmation: 
                         <a class="receipt-link" href="https://t.me/logspalaz" target="_blank">https://t.me/logspalaz</a>
                     </p>
                 </div>
