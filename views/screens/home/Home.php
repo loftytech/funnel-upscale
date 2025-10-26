@@ -1,6 +1,23 @@
 {{style: screens/home/styles.scss}}
 
 <div class="home-page">
+
+    <div class="slide-wrapper">
+        <ul>
+            <li class="items">
+                <img src="/assets/img/slide-1.jpg" alt="">
+            </li>
+            <li class="items">
+                <img src="/assets/img/slide-2.jpg" alt="">
+            </li>
+            <li class="items">
+                <img src="/assets/img/slide-3.jpg" alt="">
+            </li>
+            <li class="items">
+                <img src="/assets/img/slide-4.jpg" alt="">
+            </li>
+        </ul>
+    </div>
     
     <div class="stand-out-wrapper">
         <div class="stand-out-content">
@@ -42,6 +59,10 @@
 
             <h2>How It Works</h2>
             <h5>Logspalaz makes buying or selling digital products simple, secure, and seamless with just three easy steps.</h5>
+
+            <div class="yt-video">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/dywqyyj-TUQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
 
             <ul>
                 <li>
@@ -135,3 +156,49 @@
 <a class="contact-icon" href="#" target="_blank">
     <img src="/assets/img/telegram-img.png" alt="">
 </a>
+
+
+<script>
+    const heroWrapper = document.querySelector(".slide-wrapper")
+    const slideItems = document.querySelectorAll(".slide-wrapper .items")
+    let currentSlider = 1
+
+    console.log(slideItems);
+
+    setInterval(() => {
+        doSlider()
+    }, 6000)
+
+    const doSlider = () => {
+
+        let currentItem
+        let nextItem
+
+        console.log("currentSlider: ", currentSlider);
+        
+
+        if (currentSlider < slideItems.length) {
+            currentItem = slideItems[currentSlider-1]
+            nextItem = slideItems[currentSlider]
+            currentSlider += 1
+        } else {
+            currentItem = slideItems[slideItems.length -1]
+            nextItem = slideItems[0]
+            currentSlider = 1
+        }
+
+        console.log("currentItem: ", currentItem);
+        console.log("nextItem: ", nextItem);
+
+        nextItem.style.display = "block"
+        setTimeout(() => {
+            currentItem.style.right = "100%"
+            nextItem.style.right = "0%"
+        }, 100)
+
+        setTimeout(() => {
+            currentItem.style.display = "none"
+            currentItem.style.right = "-100%"
+        }, 500)
+    }
+</script>

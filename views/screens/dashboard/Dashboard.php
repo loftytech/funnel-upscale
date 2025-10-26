@@ -66,10 +66,13 @@
                     <p>
                         Your transaction is currently processing and your wallet would be funded after payment has been confirmed. 
                         <br>
-                        <br> <b style="font-weight: 600;">Make payment to this account details</b>
-                        <br> Account name: Activities Resources Hub
-                        <br> Account number: 3000756025
-                        <br> Bank Name: kuda.
+                        <br> Paying with opay... 
+                        <br> pay to;
+                        <br> 👉 9037497273 akinyemi bolaji  OPAY 
+                        <br>
+                        <br> Paying from other banks.... pay to;
+                        <br> 👉 Activities Resources Hub
+                        <br> 3000756025 kuda
                         <br>
                         <br>Kindly send your payment receipt screenshot for confirmation: 
                         <a class="receipt-link" href="https://t.me/logspalaz" target="_blank">https://t.me/logspalaz</a>
