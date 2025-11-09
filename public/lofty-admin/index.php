@@ -2,6 +2,10 @@
 	include "header.php";
 
 	use App\Framework\Database\Database as DB;
+use App\Models\Account;
+use App\Models\Order;
+use App\Models\PurchasedAccount;
+
 ?>
 
 <?php if ($role != "lofty-sub-admin") { ?>
@@ -11,26 +15,39 @@
 		<h4>At a Glance</h4>
 		<div class="items">
 			<?php
+				$Account = new Account();
+				$PurchasedAccount = new PurchasedAccount();
+				$Order = new Order();
+
 				$member_count = DB::query('SELECT count(id) FROM users')[0]["count(id)"];
 				$affiliates_count = DB::query('SELECT count(id) FROM affiliates')[0]["count(id)"];
-				$affiliates = DB::query('SELECT referral_balance FROM affiliates');
-				$unpaid_referrals = 0;
-				foreach($affiliates as $affiliate) {
-					$unpaid_referrals = $unpaid_referrals + $affiliate['referral_balance'];
+				$accounts = $Account->all();
+				$num_acounts = 0;
+				foreach($accounts as $account) {
+					$num_acounts = $num_acounts + $account->stock;
 				}
+				$sold_accts = $PurchasedAccount->all();
+				$num_sold_accts = 0;
+
+				foreach($sold_accts as $sold_acct) {
+					$num_sold_accts = $num_sold_accts + $sold_acct->num_acct;
+				}
+
+				$all_orders = $Order->count();
+				$pending_orders = $Order->where('status', 'pending')->count();
+				$paid_orders = $Order->where('status', 'paid]')->count();
+
+				$today_orders = DB::query('SELECT count(*) FROM orders WHERE date_created >= now() - INTERVAL 1 DAY')[0]["count(*)"];
+
 				$posts = DB::query('SELECT count(id) FROM posts WHERE post_type="post"')[0]["count(id)"];
 			?>
 			<span><?php if ($member_count < 1) { echo $member_count . " member"; } else { echo $member_count . " members"; } ?></span>
-			<span><?php if ($affiliates_count < 1) { echo $affiliates_count . " affiliate"; } else { echo $affiliates_count . " affiliates"; } ?></span>
-			<span>₦<?php if ($unpaid_referrals < 1) { echo $unpaid_referrals . " unpaid referral"; } else { echo $unpaid_referrals . " unpaid referrals"; } ?></span>
-			<span><?php if ($posts < 1) { echo $posts . " post"; } else { echo $posts . " posts"; } ?></span>
-
-			<?php
-				unset($member_count);
-				unset($affiliates);
-				unset($member_count);
-				unset($unpaid_referrals);
-			?>
+			<span><?php echo $num_acounts . " accounts"; ?></span>
+			<span> <?php echo $num_sold_accts . " sold accounts"; ?></span>
+			<span> <?php echo $all_orders . " orders"; ?></span>
+			<span> <?php echo $pending_orders . " pending orders"; ?></span>
+			<span> <?php echo $paid_orders . " paid orders"; ?></span>
+			<span> <?php echo $today_orders . " today's orders"; ?></span>
 		</div>
 	</div>
 

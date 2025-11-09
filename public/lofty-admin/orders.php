@@ -69,7 +69,8 @@
 						"price" => $account->price,
 						"category" => $account->category,
 						"category_id" => $account->category_id,
-						"body" => json_encode($acct_arr["removed"])
+						"body" => json_encode($acct_arr["removed"]),
+						"num_acct" => count($acct_arr["removed"])
 					]);
 	
 					$Order->where('id', $approval_id)->update([

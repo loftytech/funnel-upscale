@@ -18,6 +18,7 @@ class PurchasedAccount extends BaseModel {
         $schema->string('category', 1000);
         $schema->integer('category_id', 11);
         $schema->text('body');
+        $schema->integer('num_acct', 11);
         $schema->create();
     }
 }
