@@ -35,6 +35,7 @@
 							<li><a href="/">Home</a></li>
 							<li><a href="/post/about-us">About Us</a></li>
 							<li><a href="/dashboard">Profile</a></li>
+							<li><a href="/rules">Rules</a></li>
 						</ul>
 						<ul class="auth-menu">
 							<li><a href="/signin">Login</a></li>

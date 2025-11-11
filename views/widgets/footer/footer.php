@@ -27,9 +27,10 @@
 
 						<ul>
 							<li><a href="<?php echo env("APP_URL"); ?>/post/about-us">About Us</a></li>
-							<li><a href="<?php echo env("APP_URL"); ?>/post/how-it-works">How it works</a></li>
+							<li><a href="<?php echo env("APP_URL"); ?>/post/rules">Rules</a></li>
+							<li><a href="<?php echo env("APP_URL"); ?>/post/privacy-policy">Privacy Policy</a></li>
 							<li><a href="<?php echo env("APP_URL"); ?>/post/contact-us">Contact us</a></li>
-							<li><a href="<?php echo env("APP_URL"); ?>/post//post/terms-and-conditions">Terms Of service</a></li>
+							<li><a href="<?php echo env("APP_URL"); ?>/post/terms-and-conditions">Terms Of service</a></li>
 						</ul>
 					</nav>
 				</div>
