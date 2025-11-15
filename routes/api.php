@@ -1,5 +1,6 @@
 <?php
 
+use App\Controllers\Controller;
 use App\Controllers\EarningsController;
 use App\Controllers\SettingsController;
 use App\Controllers\WalletController;
@@ -61,10 +62,7 @@ Route::get('/v1/withdrawals/logs/fetch', ['App\Middlewares\RateLimiter', 'log'],
 *	404 Route
 */
 Route::set('/404', 'GET', function() {
-	Response::send([
-		'status'=>0,
-		'message'=>'not found',
-	], 404);
+	Controller::createView("screens/404/404");
 });
 
 

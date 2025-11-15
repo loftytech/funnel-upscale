@@ -3,50 +3,73 @@
 			</div>
 		</div> <!-- wrapper -->
 	<footer>
-		<div class="footer-content">
-			<div class="content">
-				<div class="footer-logo">
-					<a href="/" class="logo">
-						<img src="/assets/img/logo.png" alt="">
-						<h2>Logspalaz</h2>
+		<div class="about">
+			<a href="/" class="logo">
+				<img src="/assets/img/logo-white.png" alt="">
+			</a>
+
+			<p>Optimize every step of you customer journey with tailored high-performing funnels that turn prospects into paying customers.</p>
+		</div>
+
+		<div class="links">
+			<h4>Links</h4>
+
+			<ul>
+				<li><a href="#">Home</a></li>
+				<li><a href="#">Services</a></li>
+				<li><a href="#">About</a></li>
+				<li><a href="#">Portfolio</a></li>
+				<li><a href="#">Contact</a></li>
+			</ul>
+		</div>
+
+		<div class="contact">
+			<h4>Contact</h4>
+
+			<ul>
+				<li>
+					<img src="/assets/img/location-img.png" alt="">
+					<span>212 N. 2nd street, STE 100 Richmond, Ky 40475</span>
+				</li>
+
+				<li>
+					<img src="/assets/img/phone-img.png" alt="">
+					<span>+2348066795579</span>
+				</li>
+
+				<li>
+					<img src="/assets/img/email-img.png" alt="">
+					<span>info@funnelupscale.com
+					<br>okeowo@funnelupscale.com</span>
+				</li>
+			</ul>
+		</div>
+
+		<div class="socials">
+			<h4>Socials</h4>
+
+			<ul>
+				<li>
+					<a href="#">
+						<img src="/assets/img/facebook-img.png" alt="">
 					</a>
-
-					<div class="social">
-						<ul>
-							<li><a href="#"><i class="fab fa-youtube"></i></a></li>
-							<li><a href="#"><i class="fab fa-whatsapp"></i></a></li>
-							<li><a href="#"><i class="fab fa-tiktok"></i></a></li>
-							<li><a href="#"><i class="fab fa-telegram"></i></a></li>
-							<li><a href="#"><i class="fab fa-instagram"></i></a></li>
-						</ul>
-					</div>
-				</div>
-
-				<div class="footer-nav">
-					<nav>
-
-						<ul>
-							<li><a href="<?php echo env("APP_URL"); ?>/post/about-us">About Us</a></li>
-							<li><a href="<?php echo env("APP_URL"); ?>/post/rules">Rules</a></li>
-							<li><a href="<?php echo env("APP_URL"); ?>/post/privacy-policy">Privacy Policy</a></li>
-							<li><a href="<?php echo env("APP_URL"); ?>/post/contact-us">Contact us</a></li>
-							<li><a href="<?php echo env("APP_URL"); ?>/post/terms-and-conditions">Terms Of service</a></li>
-						</ul>
-					</nav>
-				</div>
-			</div>
-
-			<div class="meta">
-				<ul>
-					<li><a href="#">Terms</a></li>
-					<li><a href="#">Privacy</a></li>
-					<li><a href="#">Disclaimer</a></li>
-				</ul>
-				
-				<div class="copy">
-					<span>&copy; Copyright 2025 . All rights reserved.</span>
-				</div>
-			</div>
+				</li>
+				<li>
+					<a href="#">
+						<img src="/assets/img/instagram-img.png" alt="">
+					</a>
+				</li>
+				<li>
+					<a href="#">
+						<img src="/assets/img/linkedin-img.png" alt="">
+					</a>
+				</li>
+				<li>
+					<a href="#">
+						<img src="/assets/img/twitter-img.png" alt="">
+					</a>
+				</li>
+			</ul>
 		</div>
 	</footer>
 </body>

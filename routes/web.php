@@ -29,6 +29,23 @@ Route::get('/', function($request) {
 	HomeController::homeView($request);
 });
 
+Route::get('/services', function($request) {
+	Controller::createView("screens/services/Services");
+});
+
+Route::get('/blog', function($request) {
+	Controller::createView("screens/blog/Blog");
+});
+
+Route::get('/about-us', function($request) {
+	Controller::createView("screens/about/About");
+});
+
+Route::get('/contact-us', function($request) {
+	Controller::createView("screens/contact/Contact");
+});
+
+
 Route::get('/accounts/:id', function($request) {
 	HomeController::accountView($request);
 });

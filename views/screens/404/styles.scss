@@ -1,0 +1,61 @@
+.home-page {
+    background-color: #fff;
+    padding: 0px 0px 0px 0px;
+    position: relative;
+
+}
+
+
+.hero-wrapper {
+    padding: 0px 8% 60px 8%;
+    background: #D7EEFF;
+    background: linear-gradient(180deg, rgba(215, 238, 255, 1) 68%, rgba(255, 255, 255, 1) 100%);
+
+    @media screen and (min-width: 720px) {
+        padding: 50px 8%;
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 1240px;
+        margin: 0px auto;
+
+        h2 {
+            font-size: 40px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        img {
+            height: 100px;
+        }
+    }
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 8% 20px 8%;
+    
+    img {
+        width: 100%;
+        max-width: 640px;
+        margin-bottom: 30px;
+    }
+
+    h2 {
+        font-size: 30px;
+        font-weight: 500;
+        color: #000;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+ 
+}

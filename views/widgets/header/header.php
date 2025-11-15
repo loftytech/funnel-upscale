@@ -16,30 +16,29 @@
 	{{style: widgets/header/header.styles.scss}}
 
 
-	<header class="site-header <?php if (isset($data?->is_home)) { echo "home-header"; } ?>">
+	<header class="site-header <?php if (isset($data?->is_home)) { echo "home-header"; } else { echo "page-header"; } ?>">
 		<div class="header-content">
 			<div class="top-bar">
 				<a href="/" class="logo">
 					<img src="/assets/img/logo.png" alt="">
-					<h2>Logspalaz</h2>
 				</a>
 
 				<div class="site-nav">
 					<nav>
 						<a href="/" class="nav-logo">
 							<img src="/assets/img/logo.png" alt="">
-							<h2>Logspalaz</h2>
 						</a>
 
 						<ul class="menu-links">
 							<li><a href="/">Home</a></li>
-							<li><a href="/post/about-us">About Us</a></li>
-							<li><a href="/dashboard">Profile</a></li>
-							<li><a href="/rules">Rules</a></li>
+							<li><a href="/post/about-us">Services</a></li>
+							<li><a href="/dashboard">About</a></li>
+							<li><a href="/rules">Portfolio</a></li>
+							<li><a href="/rules">Contact</a></li>
+							<li><a href="/rules">Blog</a></li>
 						</ul>
 						<ul class="auth-menu">
-							<li><a href="/signin">Login</a></li>
-							<li><a href="/signup">Get Started</a></li>
+							<li><a href="/signup">Book an appointment</a></li>
 						</ul>
 					</nav>
 				</div>
@@ -53,20 +52,48 @@
 				<div class="hero-wrapper">
 					<div class="hero-content">
 						<div class="text-content">
-							<span class="meta">Digital Shop</span>
-							<h2>Logspalaz: <br> Your One-stop Digital Shop!</h2>
-							<p>Logspalaz is a reliable platform for buying and selling digital products. Explore our marketplace for accounts, software, and promotional codes for popular social networks and services. Additionally, our platform offers mailing, promotion, and invitation services, allowing you to receive or provide support for your digital needs.</p>
+							<div class="happy-customers">
+								<img src="/assets/img/happy-customers.png" alt="">
+							</div>
+							<h2>Scale Your Business, Automate Your Success</h2>
+							<p>High-Converting Funnels, Stunning Websites, and Engaging Social Media Strategies Tailored for Growth</p>
 
 							<div class="actions">
 								<a href="/signup">
 									<span>Get Started</span>
-									<i class="fa-solid fa-arrow-right"></i>
 								</a>
 							</div>
 						</div>
 
 						<div class="img-content">
-							<img src="/assets/img/hero-img.png" alt="">
+
+							<div class="first-section">
+								<div class="col">
+									<img src="/assets/img/discover-strategize.png" alt="">
+									<div class="text-col">
+										<b>207+</b>
+										<span>Completed Projects</span>
+									</div>
+								</div>
+
+								<img src="/assets/img/design-development.png" alt="">
+							</div>
+
+							<div class="second-section">
+								<img src="/assets/img/sales-lead.png" alt="">
+							</div>
+
+							<div class="third-section">
+								<div class="col">
+									<img src="/assets/img/automate-scale.png" alt="">
+									<div class="text-col">
+										<b>4+</b>
+										<span>Achievement Awards</span>
+									</div>
+								</div>
+
+								<img src="/assets/img/launch-optimize.png" alt="">
+							</div>
 						</div>
 					</div>
 				</div>

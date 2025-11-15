@@ -1,204 +1,293 @@
 {{style: screens/home/styles.scss}}
 
 <div class="home-page">
+    <div class="achievements">
+        <div class="col">
+            <span>Our Achievement</span>
+            <b>Brands we carry</b>
+        </div>
 
-    <div class="slide-wrapper">
-        <ul>
-            <li class="items">
-                <img src="/assets/img/slide-1.jpg" alt="">
+        <img src="/assets/img/brands.png" alt="">
+
+        <p>We're proud to have partnered with a diverse range of brands across multiple industries, helping them drive real results.</p>
+    </div>
+
+    <div class="our-services">
+        <div class="img-content">
+            <div class="col">
+                <span>Our Services</span>
+                <b>What Service We're Offering</b>
+            </div>
+
+            <div class="img-group">
+                <img src="/assets/img/services-img.png" alt="">
+                <a href="#">Work with us!</a>
+            </div>
+        </div>
+
+        <ul class="text-content">
+            <li>
+                <div class="img-box">
+                    <img src="/assets/img/funnel-design.png" alt="">
+                </div>
+
+                <div class="info">
+                    <h4>Funnel Design</h4>
+                    <p>Funnels tailored to capture leads, nurture prospects, and automate conversions seamlessly.</p>
+                </div>
             </li>
-            <li class="items">
-                <img src="/assets/img/slide-2.jpg" alt="">
+            <li>
+                <div class="img-box">
+                    <img src="/assets/img/website-design.png" alt="">
+                </div>
+
+                <div class="info">
+                    <h4>Website Design</h4>
+                    <p>Beautiful, responsive websites designed to captivate visitors and maximize conversions.</p>
+                </div>
             </li>
-            <li class="items">
-                <img src="/assets/img/slide-3.jpg" alt="">
+            <li>
+                <div class="img-box">
+                    <img src="/assets/img/social-media.png" alt="">
+                </div>
+
+                <div class="info">
+                    <h4>Social Media Management</h4>
+                    <p>Strategic content and authentic engagement that builds loyal communities and brand advocates.</p>
+                </div>
             </li>
-            <li class="items">
-                <img src="/assets/img/slide-4.jpg" alt="">
+            <li>
+                <div class="img-box">
+                    <img src="/assets/img/crm-mgt.png" alt="">
+                </div>
+
+                <div class="info">
+                    <h4>GoHighLevel CRM Management</h4>
+                    <p>Expert management and customization of your GoHighLevel CRM system to streamline processes, enhance customer relationships, and optimize business operations.</p>
+                </div>
             </li>
         </ul>
     </div>
     
-    <div class="stand-out-wrapper">
-        <div class="stand-out-content">
-            <div class="meta">
-                <span>Why Choose Us</span>
-            </div>
+    <div class="next-project">
+        <h6>Our Services</h6>
+        <h2>Could Your Project Be Our Next?</h2>
 
-            <h2>What Makes us Stand Out</h2>
-            <h5>At Logspalaz, we're not just another digital marketplace. We're built for trust, speed, and transparency.</h5>
+        <div class="img-row">
+            <img src="/assets/img/next-project-1.png" alt="">
+            <img src="/assets/img/next-project-2.png" alt="">
+        </div>
 
+        <div class="action">
+            <p>Let's Talk About What You Have In Mind! Book A Free, 30-Minutes Planning Session On This Page.</p>
+            <a href="#">book a 30 minute session!</a>
+        </div>
+    </div>
+
+    <div class="workflow">
+        <h6>Our Workflow</h6>
+        <h2>Our Proven 6-Step Process To Funnel Success</h2>
+
+        <div class="steps-wrapper">
             <ul>
                 <li>
-                    <img src="/assets/img/verified-listings.png" alt="">
-                    <b>Verified Listings</b>
-                    <p>Every product is manually reviewed and approved. No fakes, no scams—only authentic, quality listings.</p>
+                    <div class="title">
+                        <span>Step one</span>
+                    </div>
+                    <div class="content">
+                        <span>Research & Strategy Development</span>
+                    </div>
                 </li>
                 <li>
-                    <img src="/assets/img/secure-payments.png" alt="">
-                    <b>Secure Payments</b>
-                    <p>Your money is safe. Our system ensures sellers get paid only when you're satisfied with your purchase.</p>
+                    <div class="title">
+                        <span>Step two</span>
+                    </div>
+                    <div class="content">
+                        <span>Wireframing & Planning</span>
+                    </div>
                 </li>
                 <li>
-                    <img src="/assets/img/instant-delivery.png" alt="">
-                    <b>Instant Delivery</b>
-                    <p>No more waiting around. Most purchases are delivered automatically within seconds after payment.</p>
+                    <div class="title">
+                        <span>Step three</span>
+                    </div>
+                    <div class="content">
+                        <span>Content Creation For Funnel</span>
+                    </div>
                 </li>
+                <li>
+                    <div class="title">
+                        <span>Step four</span>
+                    </div>
+                    <div class="content">
+                        <span>Automation Sequence Setup</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="title">
+                        <span>Step Five</span>
+                    </div>
+                    <div class="content">
+                        <span>Testing & Optimization</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="title">
+                        <span>Step Six</span>
+                    </div>
+                </li>
+
+                <div class="lanuch">
+                    <span>Launch</span>
+                </div>
             </ul>
+
+            <a href="#">Learn more</a>
         </div>
     </div>
     
+    <div class="stand-out">
+        <div class="col">
+            <div class="text-content">
+                <h6>Our values</h6>
+                <h2>why we stand out</h2>
 
-
-    <!-- How It Works Section -->
-    <div class="features-wrapper">
-        <div class="features-content">
-            <div class="meta">
-                <span>Steps</span>
+                <p>
+                    At Funnel Upscale, we don't just offer services; we deliver results. Our unique approach combines cutting-edge technology, a customer-centric mindset, and tailored solutions to meet your specific needs. 
+                    <br>
+                    <br> We pride ourselves on transparency, reliability, and delivering measurable outcomes that help your business grow. 
+                    <br>
+                    <br>With Funnel Upscale, you're not just a client - you're a valued partner on the journey to success.
+                </p>
             </div>
 
-            <h2>How It Works</h2>
-            <h5>Logspalaz makes buying or selling digital products simple, secure, and seamless with just three easy steps.</h5>
-
-            <div class="yt-video">
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/dywqyyj-TUQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
-
-            <ul>
-                <li>
-                    <div class="img-wrapper">
-                        <img src="/assets/img/step-1.png" alt="">
-                    </div>
-                    <div class="text-content">
-                        <span>Step 1</span>
-                        <h3>Sign Up or Browse</h3>
-                        <p>Explore our marketplace with or without an account. Ready to sell? Create a profile and list your digital products in minutes.</p>
-                    </div>
-                </li>
-                <li>
-                    <div class="img-wrapper">
-                        <img src="/assets/img/step-2.png" alt="">
-                    </div>
-                    <div class="text-content">
-                        <span>Step 2</span>
-                        <h3>Buy Safely</h3>
-                        <p>Every transaction is protected , and most purchases are delivered instantly. No scams. No stress.</p>
-                    </div>
-                </li>
-                <li>
-                    <div class="img-wrapper">
-                        <!-- <img src="/assets/img/sfsdfsd" alt=""> -->
-                    </div>
-                    <div class="text-content">
-                        <span>Step 3</span>
-                        <h3>Get Support Anytime</h3>
-                        <p>Need help? Our support team is available 24/7. You can also promote your listings or re-sell with ease.</p>
-                    </div>
-                </li>
-            </ul>
+            <img src="/assets/img/standout-img.png" alt="">
         </div>
+
+        <ul>
+            <li>
+                <img src="/assets/img/high-quality.png" alt="">
+
+                <h3>high quality design</h3>
+                <p>High-Quality Design does not have to be expensive. we provide superior design services at competitive rates that you will find surprising.</p>
+            </li>
+
+            <li>
+                <img src="/assets/img/fast-delivery.png" alt="">
+
+                <h3>fast delivery</h3>
+                <p>Our team of highly skilled and dedicated funnel hackers can accommodate all your funnel tasks from initial site concept right up to designing the back-end support and we will deliver you a fully functional landing page in around 2-5 days.</p>
+            </li>
+        </ul>
     </div>
 
-    <div id="accounts" class="product-wrapper">
-        <div class="product-content">
-            <div class="header">    
-                <div class="meta">
-                    <span>Buy Digital Products</span>
+    <div class="past-projects">
+        <h6>Our Track Records</h6>
+        <h2>some of our past projects</h2>
+
+        <ul>
+            <li>
+                <img src="/assets/img/past-projects-1.png" alt="">
+            </li>
+            <li>
+                <img src="/assets/img/past-projects-2.png" alt="">
+            </li>
+            <li>
+                <img src="/assets/img/past-projects-3.png" alt="">
+            </li>
+        </ul>
+
+        <a href="#">See more</a>
+    </div>
+
+    <div class="testimony">
+        <h6>Testimonials</h6>
+        <h2>customer reviews</h2>
+
+        <ul>
+            <li>
+                <img src="/assets/img/upwork-img.png" alt="">
+
+                <div class="head">
+                    <span>Upwork</span><span>Client</span>
+                    <img src="/assets/img/5-star-rating.png" alt="">
                 </div>
 
-                <h2>Product Categories</h2>
-                <h5>Discover a wide range of high-quality digital products</h5>
-
-            </div>
-
-            <?php foreach ($data->products as $product) { ?>
-                <div class="section-wrapper">
-                    <div class="title">
-                        <span><?php echo $product["title"]; ?></span>
-                    </div>
-
-                    <ul class="no-scrollbar ">
-                        <?php foreach ($product["items"] as $item) { ?>
-                            <li>
-                                <div class="head">
-                                    <img src="/assets/img/<?php echo $product["img"]; ?>" alt="">
-                                    <a href="/accounts/<?php echo $item->id; ?>">
-                                        <span>View</span>
-                                        <img src="/assets/svg/arrow-right-icon.svg" alt="">
-                                    </a>
-                                </div>
-
-                                <p><?php echo $item->category; ?></p>
-
-                                <div class="info">
-                                    <div class="stock">
-                                        <span>In Stock:</span>
-                                        <b><?php echo $item->stock; ?> qty.</b>
-                                    </div>
-                                    <div class="quantity">
-                                        <span> Per Quantity:</span>
-                                        <b>₦<?php echo $item->price; ?></b>
-                                    </div>
-                                </div>
-
-                                <div class="checkout">
-                                    <a href="/accounts/<?php echo $item->id; ?>">View Accounts</a>
-                                </div>
-                            </li>
-                        <?php } ?>
-                    </ul>
+                <div class="review">
+                    <img src="/assets/img/testimony.png" alt="">
                 </div>
-            <?php } ?>
+            </li>
+            <li>
+                <img src="/assets/img/upwork-img.png" alt="">
+
+                <div class="head">
+                    <span>Upwork</span><span>Client</span>
+                    <img src="/assets/img/5-star-rating.png" alt="">
+                </div>
+
+                <div class="review">
+                    <img src="/assets/img/testimony.png" alt="">
+                </div>
+            </li>
+            <li>
+                <img src="/assets/img/upwork-img.png" alt="">
+
+                <div class="head">
+                    <span>Upwork</span><span>Client</span>
+                    <img src="/assets/img/5-star-rating.png" alt="">
+                </div>
+
+                <div class="review">
+                    <img src="/assets/img/testimony.png" alt="">
+                </div>
+            </li>
+            <li>
+                <img src="/assets/img/upwork-img.png" alt="">
+
+                <div class="head">
+                    <span>Upwork</span><span>Client</span>
+                    <img src="/assets/img/5-star-rating.png" alt="">
+                </div>
+
+                <div class="review">
+                    <img src="/assets/img/testimony.png" alt="">
+                </div>
+            </li>
+            <li>
+                <img src="/assets/img/upwork-img.png" alt="">
+
+                <div class="head">
+                    <span>Upwork</span><span>Client</span>
+                    <img src="/assets/img/5-star-rating.png" alt="">
+                </div>
+
+                <div class="review">
+                    <img src="/assets/img/testimony.png" alt="">
+                </div>
+            </li>
+            <li>
+                <img src="/assets/img/upwork-img.png" alt="">
+
+                <div class="head">
+                    <span>Upwork</span><span>Client</span>
+                    <img src="/assets/img/5-star-rating.png" alt="">
+                </div>
+
+                <div class="review">
+                    <img src="/assets/img/testimony.png" alt="">
+                </div>
+            </li>
+        </ul>
+    </div>
+
+
+    <div class="work-with-us">
+        <div class="text-content">
+            <h6>work with us</h6>
+            <h2>We would love to help your business scale with <b>3x more sales</b></h2>
+            <a href="#">See more</a>
         </div>
+
+        <img src="/assets/img/work-with-us.png" alt="">
     </div>
 </div>
 
-<a class="contact-icon" href="#" target="_blank">
-    <img src="/assets/img/telegram-img.png" alt="">
-</a>
-
-
-<script>
-    const heroWrapper = document.querySelector(".slide-wrapper")
-    const slideItems = document.querySelectorAll(".slide-wrapper .items")
-    let currentSlider = 1
-
-    console.log(slideItems);
-
-    setInterval(() => {
-        doSlider()
-    }, 6000)
-
-    const doSlider = () => {
-
-        let currentItem
-        let nextItem
-
-        console.log("currentSlider: ", currentSlider);
-        
-
-        if (currentSlider < slideItems.length) {
-            currentItem = slideItems[currentSlider-1]
-            nextItem = slideItems[currentSlider]
-            currentSlider += 1
-        } else {
-            currentItem = slideItems[slideItems.length -1]
-            nextItem = slideItems[0]
-            currentSlider = 1
-        }
-
-        console.log("currentItem: ", currentItem);
-        console.log("nextItem: ", nextItem);
-
-        nextItem.style.display = "block"
-        setTimeout(() => {
-            currentItem.style.right = "100%"
-            nextItem.style.right = "0%"
-        }, 100)
-
-        setTimeout(() => {
-            currentItem.style.display = "none"
-            currentItem.style.right = "-100%"
-        }, 500)
-    }
-</script>
